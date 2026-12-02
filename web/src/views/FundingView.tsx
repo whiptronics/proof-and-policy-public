@@ -306,6 +306,8 @@ const CHAPTERS: [string, string][] = [
   ["pf-evidence", "Evidence Vault"],
 ];
 
+const DEFAULT_CODE = encodeScenario(DEFAULT_INPUTS);
+
 export function FundingView() {
   const params = useParams();
   const fromUrl = decodeScenario(params.get("fs"));
@@ -329,7 +331,9 @@ export function FundingView() {
   const code = encodeScenario(shown);
 
   useEffect(() => {
-    if (params.get("fs") !== code) navigate({ fs: code }, { replace: true });
+    // The defaults need no code: opening the page leaves the address at ?v=funding, and fs appears once a setting changes.
+    const want = code === DEFAULT_CODE ? null : code;
+    if (params.get("fs") !== want) navigate({ fs: want }, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
 

@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { andList, areaCount, lowerFirst, minus, withArticle, words } from "./format";
+import { andList, areaCount, longDate, lowerFirst, minus, withArticle, words } from "./format";
+
+describe("longDate", () => {
+  it("writes a date in words, as written, whatever the clock's time zone", () => {
+    expect(longDate("2026-10-06")).toBe("October 6, 2026");
+    expect(longDate("2026-11-23T04:09:53Z")).toBe("November 23, 2026"); // the date part, not shifted to Utah's evening
+    expect(longDate("2026-01-01")).toBe("January 1, 2026");
+    expect(longDate("2026-13-01")).toBe("2026-13-01");
+    expect(longDate("not a date")).toBe("not a date");
+  });
+});
 
 const states = (n: number, dc = true) => [...Array.from({ length: n }, (_, i) => `state:${i === 10 ? 99 : i + 1}`), ...(dc ? ["state:11"] : [])];
 

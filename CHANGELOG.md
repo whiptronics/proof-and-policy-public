@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.6.5: Light by default, and a first visit that makes sense faster (2026-12-02)
+
+Prepared by Claude; not reviewed by a person. No data value, figure or finding changed; some wording did.
+
+- **Light is the default appearance** (the maintainer: "on the top of the list to be default to light mode").
+  Settings → Appearance lists Light first, and a reader who has chosen nothing gets Light whatever the device's
+  setting; before, the default was Match my device, so a phone or computer in dark mode opened the site dark. Match my
+  device is still a choice, now saved like the others. Readers who had chosen Match my device before get Light and
+  the hint, and must choose it again: that choice used to be saved as no key at all.
+- **A first-visit hint** (the maintainer: "the first time you open up the app have a little notification display
+  for 5 seconds then fade out for an additional 5 seconds that you can change the color scheme"). Under the gear:
+  "Prefer dark? Change the color scheme here, in Settings." It shows once per browser, never takes a click or tap,
+  and is not printed. Where the browser blocks storage it never shows, because it could not be remembered.
+- **A first visit makes sense faster** (the maintainer, on the top five findings of a first-visit audit of
+  proofandpolicy.us: "Yes, fix them"). No figure changed.
+  - Start here opens on its question. The header drops the release line when the host has a footer that carries it
+    (the website's does), and the website shows no intro above Start here, so on a 375 px phone the question starts
+    at 321 px instead of 927 px and both buttons are on the first screen. The buttons now sit above the longer lede.
+  - The website's call to contact legislators moves from above the question to after section H, through a new
+    `startAction` slot in `App`, so a visitor learns what the vote is about first.
+  - The browser tab keeps "Wine in Utah Grocery Stores" on Start here (it used to switch to "Start here" as the page
+    loaded), and the website's other pages open with "Independent research on wine in Utah grocery stores."
+  - The way home: the title links to Start here, Start here is the first page of The Proposal, and The Proposal's tab
+    opens it.
+  - One name per page. Start here's links use each page's own name (Two-minute case, Same shelf price, Proposed
+    framework, What happened elsewhere, Public health & safeguards, Five designs compared, Definitions & methods)
+    instead of "Utah briefing", "Explore the Numbers", "The design model" and the like.
+  - The two-minute case ends where it says: after "What the research shows" (about 590 words), a note says "That's the
+    two-minute case" and points onward; the detail behind each figure follows unchanged. Before, nothing marked the
+    end of a 3,851-word page.
+- **Smaller first-visit fixes from the same audit** (the maintainer: "Yes, add them"). No figure changed.
+  - Dates read in words ("law as of October 6, 2026") in the header, Start here, the two-minute case, Proposed
+    changes and the save bar, through a new `longDate` in `lib/format.ts`. Downloads and data files keep ISO dates.
+  - Opening Public Funding no longer writes the default scenario into the address: it stays `?v=funding` until a
+    setting changes, and `fs=` goes again when every setting is back at its default. A link copied from the address
+    bar on arrival is now the short one.
+  - The Settings note says the website's text versions of pages are always Light (its prerender now makes them so).
+
 ## 0.6.4: charts say what is under the pointer, a Crimson appearance, copy fixes (2026-11-22)
 
 Prepared by Claude; not reviewed by a person. No data value, figure or finding changed; some wording did.

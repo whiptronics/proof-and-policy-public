@@ -13,10 +13,10 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "proposal",
     label: "The Proposal",
     views: [
-      ["framework", "Proposed framework"],
-      ["briefing", "Two-minute case"],
-      ["questions", "Hard questions"],
       ["start", "Start here"],
+      ["briefing", "Two-minute case"],
+      ["framework", "Proposed framework"],
+      ["questions", "Hard questions"],
     ],
   },
   {
@@ -64,6 +64,9 @@ export const NAV_GROUPS: NavGroup[] = [
 ];
 
 export const TITLES = Object.fromEntries(NAV_GROUPS.flatMap((g) => g.views)) as Record<View, string>;
+
+/** The browser-tab title: the page's name, except the home page, which names the subject (as the site's index.html does). */
+export const tabTitle = (v: View) => (v === "start" ? "Wine in Utah Grocery Stores" : TITLES[v]);
 
 export const groupOf = (v: View): NavGroup => NAV_GROUPS.find((g) => g.views.some(([x]) => x === v)) ?? NAV_GROUPS[0];
 

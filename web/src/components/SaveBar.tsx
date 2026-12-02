@@ -4,6 +4,7 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { browserStorage, readStored, writeStored } from "../lib/analysis";
 import { saveFile } from "../lib/csv";
+import { longDate } from "../lib/format";
 import { cleanParams, parseRecordFile, readSaved, recordFile, restoreSearch, writeSaved, SAVED_FORMAT, type SavedRecord } from "../lib/saved";
 import type { Manifest } from "../lib/types";
 import { VIEWS, applyPatch, useParams, type Patch } from "../lib/url";
@@ -175,7 +176,7 @@ export function SaveBar({
                   {r.name}
                 </a>{" "}
                 <span className="muted">
-                  ({r.saved_at ? r.saved_at.slice(0, 10) : "date not recorded"}
+                  ({r.saved_at ? longDate(r.saved_at) : "date not recorded"}
                   {r.build_id ? `, build ${r.build_id}` : ""})
                 </span>{" "}
                 <button type="button" className="link small" onClick={() => remove(r)} aria-label={`Remove ${r.name} from this browser`}>

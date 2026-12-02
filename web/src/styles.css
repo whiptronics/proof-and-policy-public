@@ -1,8 +1,9 @@
 /* Research dashboard styles. Colors are tokens; status colors never imply good or bad, and every
    status also carries a word and a symbol.
 
-   Four appearances (lib/theme.ts). With no data-theme on <html> the device decides: the light tokens below,
-   or the dark ones in the media block. data-theme="light", "dark" or "crimson" is the reader's choice in Settings. The
+   Four appearances (lib/theme.ts). With no data-theme on <html> (Match my device, or no script) the device decides:
+   the light tokens below, or the dark ones in the media block. data-theme="light", "dark" or "crimson" is the reader's
+   choice in Settings; public/theme.js sets "light", the default, when there is none. The
    dark tokens are written twice, once for each way of reaching dark; lib/theme.test.ts fails if the copies
    differ and measures every text and mark pair in every appearance. Print always uses the light tokens.
    The palette follows the public-value mockup (devplan 05_visual_mockup): ink, cream, navy, teal and mint. */
@@ -321,6 +322,14 @@ h1 {
   font-size: 1.5rem;
   letter-spacing: -0.01em;
 }
+/* The title links home (App.tsx); it reads as the title, and underlines only under the pointer. */
+h1 a.home {
+  color: inherit;
+  text-decoration: none;
+}
+h1 a.home:hover {
+  text-decoration: underline;
+}
 h2 {
   font-size: 1.32rem;
   letter-spacing: -0.005em;
@@ -393,6 +402,49 @@ header.app {
   color: var(--text);
   background: var(--surface-2);
   border-color: var(--line);
+}
+/* First-visit hint under the gear (Settings.tsx): 5 s on screen, a 5 s fade, then React removes it. It never takes a
+   click or a tap from what lies under it. */
+.app-settings {
+  position: relative;
+}
+.theme-hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -8px;
+  z-index: 20;
+  width: max-content;
+  max-width: min(15rem, calc(100vw - 32px));
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px rgba(10, 33, 47, 0.25);
+  pointer-events: none;
+  animation: theme-hint-fade 5s linear 5s forwards;
+}
+/* The pointer, centered on the gear (44 px wide, 8 px past the column's edge). */
+.theme-hint::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  right: 15px;
+  border: 7px solid transparent;
+  border-bottom-color: var(--accent);
+}
+@keyframes theme-hint-fade {
+  to {
+    opacity: 0;
+  }
+}
+@media print {
+  .theme-hint {
+    display: none;
+  }
 }
 dialog.settings {
   width: min(24rem, calc(100vw - 32px));
@@ -2287,7 +2339,7 @@ table.scope-table th[scope="row"] {
   margin: 12px 0 4px;
 }
 .hero-actions {
-  margin-top: 14px;
+  margin: 14px 0;
 }
 .hero-actions .button {
   font-size: 1rem;

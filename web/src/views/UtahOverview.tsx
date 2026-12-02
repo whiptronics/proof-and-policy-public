@@ -62,7 +62,7 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
           wholesale, {amendmentsFor("C").length} for private wholesale).
         </p>
         <Go to={{ v: "framework" }} reset>
-          The proposed framework and the change matrix
+          Proposed framework, with the change matrix
         </Go>
       </section>
 
@@ -108,7 +108,7 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
           rise; the five designs page models that option.
         </p>
         <Go to={{ v: "sameprice" }} reset>
-          The same-shelf-price design
+          Same shelf price
         </Go>
       </section>
 
@@ -134,7 +134,7 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
           reproduce="npm test in web/ (samePrice.test.ts checks the figures against the alternatives engine)."
         />
         <Go to={{ v: "sameprice" }} reset className="button primary-link">
-          Explore the numbers
+          Same shelf price: the numbers
         </Go>
       </section>
 
@@ -156,7 +156,7 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
         </ul>
         <p className="small muted">Grocery-wine law is verified over time for {verified.length} states in this dataset.</p>
         <Go to={{ v: "states" }} reset>
-          Other states, with evidence strength
+          What happened elsewhere
         </Go>
       </section>
 
@@ -180,7 +180,7 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
           </li>
         </ul>
         <Go to={{ v: "safeguards" }} reset>
-          Public health and safeguards
+          Public health &amp; safeguards
         </Go>
       </section>
 
@@ -194,7 +194,7 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
           the bill's main fiscal choice.
         </p>
         <Go to={{ v: "framework" }} reset>
-          The 14-point framework
+          Proposed framework
         </Go>{" "}
         · <Go to={{ v: "questions" }} reset>Hard questions</Go>
       </section>
@@ -208,10 +208,10 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
         </p>
         <div className="row-actions">
           <Go to={{ v: "designs" }} reset>
-            The design model
+            Five designs compared
           </Go>
           <Go to={{ v: "methods" }} reset>
-            Methods
+            Definitions &amp; methods
           </Go>
           <Go to={{ v: "sources" }} reset>
             Sources

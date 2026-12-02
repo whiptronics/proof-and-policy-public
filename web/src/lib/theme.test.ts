@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyTheme, readTheme, THEME_COLOR, THEME_KEY, writeTheme } from "./theme";
+import { applyTheme, firstVisit, readTheme, THEME_COLOR, THEME_KEY, THEMES, writeTheme } from "./theme";
 
 const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const css = read("../styles.css");
@@ -141,25 +141,33 @@ describe("saved appearance (lib/theme.ts)", () => {
       return k === THEME_KEY ? v : null;
     },
   });
-  it("reads only the four choices; missing, junk or blocked storage is Match my device", () => {
+  it("Light leads the list and is the default; missing, junk or blocked storage is Light", () => {
+    expect(THEMES[0]).toBe("light");
     expect(readTheme(store("dark"))).toBe("dark");
     expect(readTheme(store("crimson"))).toBe("crimson");
+    expect(readTheme(store("system"))).toBe("system");
     expect(readTheme(store("light"))).toBe("light");
-    expect(readTheme(store(null))).toBe("system");
-    expect(readTheme(store("purple"))).toBe("system");
-    expect(readTheme(store("dark", true))).toBe("system");
-    expect(readTheme(null)).toBe("system");
+    expect(readTheme(store(null))).toBe("light");
+    expect(readTheme(store("purple"))).toBe("light");
+    expect(readTheme(store("dark", true))).toBe("light");
+    expect(readTheme(null)).toBe("light");
   });
-  it("Match my device removes the key; a refusing browser is reported, not thrown", () => {
+  it("every choice is kept, Match my device included; a refusing browser is reported, not thrown", () => {
     const kept = new Map<string, string>();
-    const s = { setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) };
+    const s = { setItem: (k: string, v: string) => void kept.set(k, v) };
     expect(writeTheme(s, "dark")).toBe(true);
     expect(kept.get(THEME_KEY)).toBe("dark");
     expect(writeTheme(s, "system")).toBe(true);
-    expect(kept.size).toBe(0);
-    const refuses = { setItem: () => { throw new Error("quota"); }, removeItem: () => {} };
+    expect(kept.get(THEME_KEY)).toBe("system");
+    const refuses = { setItem: () => { throw new Error("quota"); } };
     expect(writeTheme(refuses, "light")).toBe(false);
     expect(writeTheme(null, "light")).toBe(false);
+  });
+  it("a first visit is working storage with no choice saved, so the hint shows once", () => {
+    expect(firstVisit(store(null))).toBe(true);
+    for (const v of ["light", "system", "purple"]) expect(firstVisit(store(v))).toBe(false);
+    expect(firstVisit(store(null, true))).toBe(false); // blocked: it could never be marked as seen
+    expect(firstVisit(null)).toBe(false);
   });
 
   // A stand-in document with <html> and the two theme-color metas, enough for applyTheme and public/theme.js.
@@ -201,9 +209,13 @@ describe("saved appearance (lib/theme.ts)", () => {
       expect(d.attrs.get("data-theme")).toBe(t);
       expect(contents(d)).toEqual([THEME_COLOR[t], THEME_COLOR[t]]);
     }
-    for (const d of [run(null), run("system"), run("<script>"), run("dark", true)]) {
-      expect(d.attrs.has("data-theme")).toBe(false);
-      expect(contents(d)).toEqual(["", ""]);
+    // No choice, junk or blocked storage: the default, as readTheme says.
+    for (const d of [run(null), run("<script>"), run("constructor"), run("dark", true)]) {
+      expect(d.attrs.get("data-theme")).toBe("light");
+      expect(contents(d)).toEqual([THEME_COLOR.light, THEME_COLOR.light]);
     }
+    const device = run("system");
+    expect(device.attrs.has("data-theme")).toBe(false);
+    expect(contents(device)).toEqual(["", ""]);
   });
 });

@@ -1,10 +1,10 @@
 // Start here: the guided entry point. Utah grocery wine first (sections A to H, in views/UtahOverview.tsx), then the research areas and questions; each question opens a tool with
 // sensible, editable inputs, or (for the cross-state question) a short form that opens Explore.
-import { lazy, Suspense, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { lazy, Suspense, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ErrorNote, Go, Loading } from "../components/common";
 import { browserStorage } from "../lib/analysis";
 import { useData } from "../lib/data";
-import { geoName } from "../lib/format";
+import { geoName, longDate } from "../lib/format";
 import { TOPICS } from "../lib/outcomes";
 import { SCENARIO_EXAMPLES } from "../lib/scenario";
 import { parseRecordFile, readSaved, restoreSearch, writeSaved, type SavedRecord } from "../lib/saved";
@@ -40,7 +40,8 @@ const FORMATS: { id: string; label: string; help: string; dollarsOnly: boolean }
   { id: "index", label: "Index (first year = 100)", help: "Each state's values relative to its own first year: compares trends, hides levels.", dollarsOnly: false },
 ];
 
-export function StartView() {
+/** `action` is a host's call to act (App's startAction), placed once the case has been made. */
+export function StartView({ action }: { action?: ReactNode }) {
   const idx = useData<MetricsIndex>("metrics.json");
   const geos = useData<Geography[]>("geographies.json");
   const pol = useData<PolicyData>("policy.json");
@@ -61,18 +62,19 @@ export function StartView() {
           Utah already permits grocery stores to sell beer. Explore whether licensed grocery wine sales can expand convenience while protecting
           state revenue and maintaining responsible oversight.
         </p>
+        {/* The two ways in come before the longer lede, so on a phone they are on the first screen with the question. */}
+        <div className="row-actions hero-actions">
+          <Go to={{ v: "briefing" }} reset className="button primary-link">
+            Read the two-minute case
+          </Go>
+          <Go to={{ v: "sameprice" }} reset className="button">
+            Same shelf price: the numbers
+          </Go>
+        </div>
         <p className="lede">
           This research sets out a design that keeps every bottle at today's state-store price, compares it with other ways of doing it,
           checks each against Utah law and other states, and says what every figure rests on. It examines a proposal; it does not campaign for one.
         </p>
-        <div className="row-actions hero-actions">
-          <Go to={{ v: "briefing" }} reset className="button primary-link">
-            Read the Two-Minute Case
-          </Go>
-          <Go to={{ v: "sameprice" }} reset className="button">
-            Explore the Numbers
-          </Go>
-        </div>
       </section>
 
       <Suspense
@@ -83,6 +85,7 @@ export function StartView() {
         }
       >
         <UtahOverview verified={verified} />
+        {action}
       </Suspense>
 
       <section className="panel" aria-labelledby="st-areas">
@@ -97,7 +100,7 @@ export function StartView() {
             </p>
             <div className="row-actions">
               <Go to={{ v: "briefing" }} reset className="button primary-link">
-                Utah briefing
+                Two-minute case
               </Go>
               <Go to={{ v: "initiative" }} reset>
                 Full analysis
@@ -219,7 +222,7 @@ export function StartView() {
             <h3>Where the data come from</h3>
             <p className="small">
               Government reports, statutes and federal datasets, each kept as its own source with its license and retrieval date. Dataset{" "}
-              {man.data.dataset.release_label}; law as of {man.data.dataset.law_as_of_date}. <Go to={{ v: "sources" }}>Sources</Go> ·{" "}
+              {man.data.dataset.release_label}; law as of {longDate(man.data.dataset.law_as_of_date)}. <Go to={{ v: "sources" }}>Sources</Go> ·{" "}
               <Go to={{ v: "coverage" }}>Coverage and missing data</Go>
             </p>
           </div>
@@ -238,7 +241,7 @@ export function StartView() {
             <h3>Review status and AI assistance</h3>
             <p className="small">
               Policy records and Utah's state-store figures are machine-assisted or hand-transcribed and have not been reviewed by a person. An AI
-              assistant did much of the collection, coding and writing; scripts recompute the arithmetic. <Go to={{ v: "methods" }}>How this was made</Go>
+              assistant did much of the collection, coding and writing; scripts recompute the arithmetic. <Go to={{ v: "methods" }}>Definitions &amp; methods</Go>
             </p>
           </div>
           <div>
@@ -416,7 +419,7 @@ function SavedList() {
               </a>{" "}
               <span className="muted">
                 ({TOOL_NAMES[r.view] ?? r.view}
-                {r.saved_at ? `, ${r.saved_at.slice(0, 10)}` : ""}
+                {r.saved_at ? `, ${longDate(r.saved_at)}` : ""}
                 {r.build_id ? `, build ${r.build_id}` : ""})
               </span>{" "}
               {r.build_id !== "" && (

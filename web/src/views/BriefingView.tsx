@@ -1,4 +1,5 @@
-// The Utah grocery-wine briefing: the initiative page's central result in about two minutes. It leads with the same-shelf-
+// The two-minute case: the initiative page's central result, read in about two minutes down to "That's the two-minute
+// case", with the detail behind each figure below it. It leads with the same-shelf-
 // price design (lib/samePrice.ts: shoppers pay today's price), then charts the two designs where grocers set their own
 // prices and the state keeps its share of each bottle (headline with no store savings). A presentation of the same models, not a second analysis: every figure is
 // computed from the policy alternatives report and initiativeFigures (the worked example), as the full page computes
@@ -21,7 +22,7 @@ import { WINE_ALTERNATIVES_METHOD, alternativesReport } from "../lib/wineAlterna
 import { useData } from "../lib/data";
 import type { Manifest } from "../lib/types";
 import { navigate, pickOne, useParams } from "../lib/url";
-import { withArticle, minus } from "../lib/format";
+import { longDate, withArticle, minus } from "../lib/format";
 
 const pct = (v: number | null | undefined, d = 0) => (v === null || v === undefined || !Number.isFinite(v) ? "—" : `${minus((v * 100).toFixed(d))}%`);
 const amount = (v: number) => `$${(Math.abs(v) / 1e6).toFixed(1)}M`;
@@ -103,7 +104,7 @@ export function BriefingView() {
   return (
     <article className="briefing" aria-labelledby="br-h">
       <header className="panel briefing-head">
-        <p className="kicker">Utah research briefing · about two minutes</p>
+        <p className="kicker">Two-minute case · the details follow</p>
         <h2 id="br-h">Grocery-store wine in Utah: the same price, closer to home</h2>
         <p className="lede">
           Wine could be sold in grocery stores at exactly today's state-store price: DABS stays the wholesaler and sells to grocers below its shelf price,
@@ -176,6 +177,16 @@ export function BriefingView() {
         </p>
       </section>
 
+      {/* The two minutes end here (about 550 words above); everything below is the detail behind those figures. */}
+      <section className="panel note" aria-labelledby="br-end">
+        <h3 id="br-end">That's the two-minute case</h3>
+        <p>
+          Below is the detail behind each figure: the charts, one bottle's price from start to finish, every design's ledger and what the figures
+          assume. Read on, or go to <Go to={{ v: "sameprice" }} reset>Same shelf price</Go>,{" "}
+          <Go to={{ v: "questions" }} reset>Hard questions</Go> or <Go to={{ v: "initiative" }} reset>the full analysis</Go>.
+        </p>
+      </section>
+
       <section className="panel" aria-labelledby="br-same">
         <h3 id="br-same">Same shelf price: what the state gives up, and what covers it</h3>
         <p>
@@ -189,7 +200,7 @@ export function BriefingView() {
           For shoppers the gain is access: {pct(A.distance.grocery.within[0])} of Utahns live within a mile of a grocery store, against{" "}
           {pct(A.distance.stateStore.within[0])} for a state store.{" "}
           <Go to={{ v: "sameprice" }} reset>
-            The same-shelf-price design in full
+            Same shelf price, in full
           </Go>
         </p>
       </section>
@@ -621,7 +632,7 @@ export function BriefingView() {
             yet.
           </li>
           <li>Wine's share of DABS's sales: the monthly Sales Analysis Reports, July {fy} to June {fy + 1}.</li>
-          <li>Utah law: the statutes as read on {man.data?.dataset.law_as_of_date ?? "the dataset's law date"}; a later session can change them.</li>
+          <li>Utah law: the statutes as read on {man.data ? longDate(man.data.dataset.law_as_of_date) : "the dataset's law date"}; a later session can change them.</li>
           <li>Wine gallons: NIAAA, 2024. National wholesaler and grocery margins: Census trade surveys, 2022.</li>
           <li>
             Data release {man.data?.dataset.release_version ?? "—"}, build {man.data?.dataset.build_id ?? "—"}.{" "}

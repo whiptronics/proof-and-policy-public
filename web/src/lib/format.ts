@@ -119,6 +119,14 @@ export const andList = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.sl
 export const lowerFirst = (t: string) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
 
 /** A typographic minus for a formatted number ("-3.2" is "−3.2"); a negative that rounds to zero loses its sign. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** A date for readers: "2026-10-06" or a timestamp starting with it becomes "October 6, 2026", read as written (no time
+ *  zone shift); anything else comes back unchanged. Tables, downloads and provenance lines keep the ISO form. */
+export const longDate = (iso: string): string => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m && MONTHS[Number(m[2]) - 1] ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : iso;
+};
+
 export const minus = (s: string) => (/^-0(\.0*)?$/.test(s) ? s.slice(1) : s.replace(/^-/, "−"));
 
 /** How a snapshot's excerpt supports its value (policy_snapshots.support_basis). */

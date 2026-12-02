@@ -5,8 +5,9 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { useChartTips } from "./components/ChartTip";
 import { Settings } from "./components/Settings";
 import { useData } from "./lib/data";
+import { longDate } from "./lib/format";
 import { AI_DISCLOSURE } from "./lib/disclosure";
-import { DESCRIPTIONS, NAV_GROUPS, TITLES, groupOf } from "./lib/nav";
+import { DESCRIPTIONS, NAV_GROUPS, groupOf, tabTitle } from "./lib/nav";
 import type { Manifest } from "./lib/types";
 import { navigate, pickOne, useParams, VIEWS, type View } from "./lib/url";
 import { CoverageView } from "./views/CoverageView";
@@ -45,25 +46,29 @@ export interface AppProps {
   intro?: ReactNode;
   /** Views left out of the navigation; their addresses fall back to Start here. */
   hide?: readonly View[];
-  /** Shown below every page. */
+  /** Shown below every page; a host's footer carries the release line, so the header then leaves it out. */
   footer?: ReactNode;
+  /** Shown on Start here once the case has been made, after its sections A to H (the website's "Make your voice heard"). */
+  startAction?: ReactNode;
 }
 
-/** A link to a view. `group` marks a section link whose section holds the current page. */
-function NavLink({ view, current, group, children }: { view: View; current: View; group?: boolean; children: ReactNode }) {
+/** A link to a view. `group` marks a section link whose section holds the current page; `home` is the title's link to the
+ *  bare address (Start here), which marks nothing current because the page tabs already do. */
+function NavLink({ view, current, group, home, children }: { view: View; current: View; group?: boolean; home?: boolean; children: ReactNode }) {
   const go = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    navigate({ v: view }, { reset: true });
+    navigate({ v: home ? null : view }, { reset: true });
   };
+  const mark = home ? undefined : group === undefined ? (view === current ? "page" : undefined) : group ? "true" : undefined;
   return (
-    <a href={`?v=${view}`} onClick={go} aria-current={group === undefined ? (view === current ? "page" : undefined) : group ? "true" : undefined}>
+    <a href={home ? "./" : `?v=${view}`} className={home ? "home" : undefined} onClick={go} aria-current={mark}>
       {children}
     </a>
   );
 }
 
-export function App({ title = "Proof & Policy research dashboard", intro, hide = [], footer }: AppProps = {}) {
+export function App({ title = "Proof & Policy research dashboard", intro, hide = [], footer, startAction }: AppProps = {}) {
   const params = useParams();
   const view = pickOne(
     params.get("v"),
@@ -74,7 +79,7 @@ export function App({ title = "Proof & Policy research dashboard", intro, hide =
   useChartTips(); // one tooltip for every chart (components/ChartTip.tsx)
 
   useEffect(() => {
-    document.title = `${TITLES[view]} · ${title}`;
+    document.title = `${tabTitle(view)} · ${title}`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", DESCRIPTIONS[view]);
   }, [view, title]);
   const groups = NAV_GROUPS.map((g) => ({ ...g, views: g.views.filter(([v]) => !hide.includes(v)) })).filter((g) => g.views.length);
@@ -88,13 +93,17 @@ export function App({ title = "Proof & Policy research dashboard", intro, hide =
       <header className="app">
         <div className="app-top">
           <div className="app-title">
-            <h1>{title}</h1>
-            {man.data && (
+            <h1>
+              <NavLink view="start" current={view} home>
+                {title}
+              </NavLink>
+            </h1>
+            {!footer && man.data && (
               <p className="release" aria-label="Dataset release">
                 Data release <strong>{man.data.dataset.release_version}</strong> · build{" "}
                 <span className="mono">{man.data.dataset.build_id}</span> · law as of{" "}
-                {man.data.dataset.law_as_of_date} ({man.data.dataset.law_as_of_timezone}) · exported{" "}
-                {man.data.export.generated_at.slice(0, 10)}
+                {longDate(man.data.dataset.law_as_of_date)} ({man.data.dataset.law_as_of_timezone}) · exported{" "}
+                {longDate(man.data.export.generated_at)}
               </p>
             )}
           </div>
@@ -138,7 +147,7 @@ export function App({ title = "Proof & Policy research dashboard", intro, hide =
         ) : (
           <ErrorBoundary resetKey={view}>
             <Suspense fallback={<Loading what="this view" />}>
-              {view === "start" && <StartView />}
+              {view === "start" && <StartView action={startAction} />}
               {view === "briefing" && <BriefingView />}
               {view === "initiative" && <InitiativeView />}
               {view === "utah" && <UtahView />}

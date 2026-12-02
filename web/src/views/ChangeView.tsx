@@ -23,7 +23,7 @@ import {
 } from "../lib/change";
 import { toCsv, type Column } from "../lib/csv";
 import { decodeMetric, useData, useMany } from "../lib/data";
-import { PERIOD_KIND_LABELS, formatValue, geoName, precise, unitLabel, words } from "../lib/format";
+import { PERIOD_KIND_LABELS, formatValue, geoName, longDate, precise, unitLabel, words } from "../lib/format";
 import { METRIC_HELP, PERIOD_SHORT, SHOWN_HELP, SHOWN_LABELS, formatsFor, groupedMetrics } from "../lib/outcomes";
 import { buildSeries, type Shown } from "../lib/series";
 import { intervalKind, intervalPhrase, tCritical95, zForLevel } from "../lib/stats";
@@ -686,7 +686,7 @@ function ChangeResults({
           </dd>
           <dt>Dataset</dt>
           <dd className="small">
-            {man.dataset.release_label}; method {CHANGE_METHOD}; law as of {man.dataset.law_as_of_date}
+            {man.dataset.release_label}; method {CHANGE_METHOD}; law as of {longDate(man.dataset.law_as_of_date)}
           </dd>
         </dl>
         <div className="note small">

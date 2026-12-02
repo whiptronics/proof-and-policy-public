@@ -17,4 +17,8 @@ describe("navigation", () => {
       expect(groupOf(v).views.some(([x]) => x === v)).toBe(true);
     }
   });
+
+  it("opens on Start here: the first section's first page, so its tab and the title link lead home", () => {
+    expect(NAV_GROUPS[0].views[0][0]).toBe("start");
+  });
 });

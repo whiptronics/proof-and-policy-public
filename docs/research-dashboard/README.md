@@ -239,14 +239,29 @@ of saved analysis reopen one:
 - selections saved in this browser (local storage, this computer only) or downloaded as a JSON file. A
   file opened in a later release keeps what that release holds and names what it dropped.
 
-**Settings.** The gear at the top right of the header opens Settings, which has one section, Appearance: Match my
-device (the default), Light or Dark (`web/src/lib/theme.ts`, `web/src/components/Settings.tsx`). Light or Dark is
-kept in local storage under `alcohol-dashboard.theme.v1`, so the browser holds three keys from this dashboard at
-most: that one and the two saved-analysis keys. `web/public/theme.js` applies the choice before the first paint; it
-is a file rather than inline script because the website allows scripts from its own origin only. The website's
-`/read/` text pages carry no script, so they always follow the device's light or dark setting.
+**What is under the pointer (0.6.4, 2026-11-22).** Pointing at a bar, a point, a year on a line chart, a state on
+the map, a waterfall step, a timeline mark or a grid cell shows a small box with its name and value. The box uses
+the words and number format of that chart's "Show the numbers" table, because one function builds both
+(`web/src/lib/tip.ts`; `web/src/components/ChartTip.tsx` shows it). A tap shows it on a touch screen; Escape closes
+it; the pointer can move onto it; it sits beside what it describes and inside the screen down to 320 px with
+doubled text. It adds no tab stop, since keyboard and screen-reader users have the tables. The SVG chart download
+carries each mark's text as its title. Tables and boxes print negative numbers with a minus sign (−1.1); CSV
+downloads keep the number itself.
 
-It is descriptive. It does not estimate effects or forecast revenue, and it is not deployed anywhere.
+**Settings (0.6.2, 2026-11-21; Crimson 0.6.4, 2026-11-22; Light default after 0.6.4, 2026-12-02).** The gear at
+the top right of the header opens Settings, which has one section, Appearance: Light (the default), Match my device,
+Dark or Crimson (`web/src/lib/theme.ts`, `web/src/components/Settings.tsx`). Crimson pairs near-black and warm white
+with a red for links, focus and the chosen option; its chart colors are Dark's, because captions name them. Every
+choice is kept in local storage under `alcohol-dashboard.theme.v1`, so the browser holds three keys from this
+dashboard at most: that one and the two saved-analysis keys. On a first visit (storage works, no key yet) a hint
+under the gear says the color scheme can change, for 5 s and a 5 s fade, and the default Light is saved so the hint
+never returns. `web/public/theme.js` applies the choice, or Light, before the first paint; it is a file rather than
+inline script because the website allows scripts from its own origin only. The website's `/read/` text pages carry
+no script, so they cannot read the choice; the website's prerender makes them Light, the default.
+
+It is descriptive. It does not estimate effects or forecast revenue. This repository deploys nothing; the website
+[proofandpolicy.us](https://proofandpolicy.us) has served the same views, built from a tagged release, since
+2026-10-27.
 
 Other documents in this folder:
 - [repository-audit.md](repository-audit.md): what existed before the dashboard, and the choices made.

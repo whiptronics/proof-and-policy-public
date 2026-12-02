@@ -1,9 +1,10 @@
 // Settings: a gear at the top right of the header opens a dialog with the appearance choice (lib/theme.ts). The
 // dialog is a native modal <dialog>: Escape closes it and focus stays inside while open. Focus starts on the chosen
-// option and returns to the gear on close. The site's text pages drop all of this (prerender removes .app-settings).
-import { useRef, useState } from "react";
+// option and returns to the gear on close. On a first visit a hint under the gear says the color scheme can change:
+// shown 5 s, faded over 5 s, then removed. The site's text pages drop all of this (prerender removes .app-settings).
+import { useEffect, useRef, useState } from "react";
 import { browserStorage } from "../lib/analysis";
-import { applyTheme, readTheme, THEME_KEY, THEME_LABELS, THEMES, writeTheme, type Theme } from "../lib/theme";
+import { applyTheme, firstVisit, readTheme, THEME_LABELS, THEMES, writeTheme, type Theme } from "../lib/theme";
 
 /** A preview drawn with that appearance's own tokens (data-theme on the tile), so it shows what it offers. */
 function Tile({ t }: { t: Exclude<Theme, "system"> }) {
@@ -22,8 +23,16 @@ export function Settings() {
   const gear = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useState<Theme>(() => readTheme(browserStorage()));
   const [kept, setKept] = useState(true);
+  const [hint, setHint] = useState(false);
+
+  useEffect(() => {
+    // Saving the default marks the first visit as past, so the hint shows once per browser (never where storage is blocked).
+    const s = browserStorage();
+    if (firstVisit(s) && writeTheme(s, "light")) setHint(true);
+  }, []);
 
   const open = () => {
+    setHint(false);
     // A click doesn't always focus the gear (Safari, scripted clicks), and showModal() hands focus back on close to
     // whatever had it: focusing the gear first makes every close return there at once. The close event below is too
     // late: Chrome fires it with the next frame, 150-500 ms on the funding page and never in a hidden tab.
@@ -58,6 +67,11 @@ export function Settings() {
           />
         </svg>
       </button>
+      {hint && (
+        <p className="theme-hint" role="status" onAnimationEnd={() => setHint(false)}>
+          Prefer dark? Change the color scheme here, in Settings.
+        </p>
+      )}
       <dialog
         ref={dialog}
         id="settings"
@@ -93,8 +107,8 @@ export function Settings() {
             ))}
           </fieldset>
           <p className="small muted">
-            A choice other than Match my device is kept in this browser only, under <span className="mono">{THEME_KEY}</span>.
-            The text versions of pages have no script, so they always match your device.
+            Light is the default. Your choice is kept in this browser only. The text versions of pages have no script, so
+            they are always Light.
           </p>
           {!kept && (
             <p className="small warn" role="status">
