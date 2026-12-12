@@ -473,7 +473,7 @@ Primary key: `source_series, measure_id, geo_level`.
 - `fixed_width_parser`: Fixed-width text file parsed by code.
 - `spreadsheet_parser`: Spreadsheet parsed by code.
 - `pdf_table`: Table extracted from a PDF by code.
-- `manual`: Transcribed by hand from a rendered page. Still an official value if the source is official.
+- `manual`: Entered manually from a rendered page; each value records who entered it. Still an official value if the source is official.
 - `ocr`: Optical character recognition.
 - `computed`: Computed by this project (derived values only).
 

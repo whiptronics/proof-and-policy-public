@@ -9,7 +9,7 @@ import { dabsDollar, statutoryFloor } from "../lib/bottle";
 import { feeBurden, headline } from "../lib/framework";
 import { INITIATIVES } from "../lib/initiatives";
 import { CONSUMER_ACCESS as AC } from "../lib/consumerAccess.generated";
-import { defaultDesignsReport } from "../lib/policyDesigns";
+import { defaultDesignsReport, UTAH_GROCERY_ESTABLISHMENTS as GE } from "../lib/policyDesigns";
 import { samePriceHeadline } from "../lib/samePrice";
 import { amendmentsFor } from "../lib/statutes";
 import { minus } from "../lib/format";
@@ -43,8 +43,8 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
         <p>
           Utah does not mainly tax wine; it sells it. DABS must mark wine up at least 88.5% over what it costs to land (Utah Code §
           32B-2-304(2)(b)). At DABS's FY{data.fy} margin a bottle that costs {usd(floor.landed)} to land sells for {usd(shelf)}: {usd(at("operating"))}{" "}
-          pays for stores, staff and the warehouse, {usd(at("transfers"))} for school meals and other transfers, and {usd(at("net_profit"))} reaches the
-          General Fund.
+          pays for stores, staff and the warehouse, {usd(at("transfers"))} for school meals, other transfers and
+          non-operating items such as depreciation, and {usd(at("net_profit"))} reaches the General Fund.
         </p>
       </section>
 
@@ -104,7 +104,9 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
         </div>
         <p className="small muted">
           Straight-line distances from 2020 Census block groups; grocery stores are USDA's SNAP-authorized supermarkets, super stores and
-          grocery stores; state stores are those DABS's store locator lists. If a bill let grocers set their own prices instead, prices could
+          grocery stores; state stores are those DABS's store locator lists. The distances assume every one of those grocery stores would sell
+          wine, so they show the most that could change. That list is not the {GE.count} grocery establishments (Census, {GE.year}) the license fees are
+          spread over: the two sources define a grocery store differently, and USDA's includes {AC.outlets.groceryByType["Super Store"]} super stores. If a bill let grocers set their own prices instead, prices could
           rise; the five designs page models that option.
         </p>
         <Go to={{ v: "sameprice" }} reset>
@@ -143,8 +145,8 @@ export default function UtahOverview({ verified }: { verified: string[] }) {
         <h2 id="st-e">What other states show, and what they cannot</h2>
         <ul className="findings">
           <li>
-            <strong>Tennessee, 2016.</strong> A peer-reviewed study finds no significant change in the number of liquor stores and higher wine-tax
-            receipts. Tennessee taxes wine by excise; Utah earns a margin, so the revenue result does not carry over.
+            <strong>Tennessee, 2016.</strong> A peer-reviewed study, partly funded by FMI, the food retailers' trade association, finds no significant
+            change in the number of liquor stores and higher wine-tax receipts. Tennessee taxes wine by excise; Utah earns a margin, so the revenue result does not carry over.
           </li>
           <li>
             <strong>Colorado, 2023.</strong> Every beer retailer's license was converted automatically; no government evaluation exists yet.

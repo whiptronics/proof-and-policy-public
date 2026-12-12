@@ -54,6 +54,7 @@ import {
   type Region,
 } from "../lib/publicFunding";
 import { STATE_CASES } from "../lib/framework";
+import { initiativeById } from "../lib/initiatives";
 import { POLICY_DESIGNS_METHOD, SAVINGS_CASES, type SavingsCase } from "../lib/policyDesigns";
 import { RETAILER_TARGET } from "../lib/wineAlternatives";
 import { navigate, useParams } from "../lib/url";
@@ -74,7 +75,9 @@ const lastYear = PF.states.consumption.years[PF.states.consumption.years.length 
 const tnYear = (fy: number) => PF.states.tennessee.account11002.find((a) => a.fy === fy)!;
 const [tnFy2015, tnFy2016, tnFy2017] = [tnYear(2015), tnYear(2016), tnYear(2017)];
 
-const DABS_SRC = `DABS, ${PF.dabs.source.edition}, ${PF.dabs.source.locator} (transcribed by hand; unaudited; not reviewed by a person)`;
+const DABS_SRC = `DABS, ${PF.dabs.source.edition}, ${PF.dabs.source.locator} (entered manually by the AI assistant; unaudited; not reviewed by a person)`;
+// DABS's newer annual report, when there is one; this page stays on the year the audited fund can check.
+const LATEST = initiativeById("ut_grocery_wine")?.worked.data.latest;
 const CENSUS_SRC = `U.S. Census Bureau, ${PF.education.source.edition}, ${PF.education.source.locator}`;
 type NaepKey = keyof typeof PF.education.naep;
 const naepAll = Object.values(PF.education.naep);
@@ -423,6 +426,12 @@ export function FundingView() {
           </li>
         </ul>
         <p className="small muted">Source years differ because public-finance and education data are released on different schedules.</p>
+        {LATEST && (
+          <p className="small muted">
+            DABS's FY{LATEST.fy} report (unaudited) lists {musd(LATEST.sales, 1)} of sales and {musd(LATEST.schoolLunch, 1)} for school meals. This page
+            stays on FY{PF.dabs.fiscalYear}, the latest year the state's audited accounts can check; the FY{LATEST.fy} audited accounts are not published yet.
+          </p>
+        )}
         <nav aria-label="Chapters" className="no-print">
           <ol className="inline-list">
             {CHAPTERS.map(([id, label]) => (
@@ -450,8 +459,8 @@ export function FundingView() {
           subtitle="$ millions, fiscal year 2025 (July 2024 to June 2025), all liquor; teal restricted to a purpose, red unrestricted or collected for the Tax Commission"
           reading={<>Each bar is one amount from DABS's Summary Financial Information. The amounts are listed side by side, not as shares of a whole: sales tax is paid by buyers on top of prices, and the others come out of DABS's revenue.</>}
           readingText="Each bar is one amount from DABS's Summary Financial Information. The amounts are listed side by side, not as shares of a whole: sales tax is paid by buyers on top of prices, and the others come out of DABS's revenue."
-          limits={<>Unaudited; transcribed by hand and not reviewed by a person. All liquor, not wine. The enforcement and school-meals amounts DABS reports differ from the statutory rates times its sales (below).</>}
-          limitsText="Unaudited; transcribed by hand and not reviewed by a person. All liquor, not wine. The enforcement and school-meals amounts DABS reports differ from the statutory rates times its sales."
+          limits={<>Unaudited; entered manually by the AI assistant and not reviewed by a person. All liquor, not wine. The enforcement and school-meals amounts DABS reports differ from the statutory rates times its sales (below).</>}
+          limitsText="Unaudited; entered manually by the AI assistant and not reviewed by a person. All liquor, not wine. The enforcement and school-meals amounts DABS reports differ from the statutory rates times its sales."
           source={DABS_SRC}
           methods={`${PUBLIC_FUNDING_METHOD} (scripts/public_funding.py)`}
           filename="dabs_fy2025_destinations"

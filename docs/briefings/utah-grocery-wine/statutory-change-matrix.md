@@ -24,12 +24,13 @@ Each row is a provision a grocery-wine bill would touch. **Current effect** is r
 | M15 | Compliance checks and violation records (Utah Code 32B-7-305; 32B-1-705) | The Department of Public Safety reimburses local police for alcohol compliance checks at off-premise beer retailers and reports on them each October 1; the commission records each sale to a minor by staff of retail licensees and off-premise beer retailers. | Extend both to grocery wine licensees, and fund the added checks. | Measured enforcement, and the monitoring indicators. | M02; fees | change | change | change | change |
 | M16 | Federal permits and trade practices (27 U.S.C. 203, 205; 27 CFR part 6) | Importers, producers and those buying for resale at wholesale need a federal basic permit; retailers are not among the permit categories, and state agencies need none. Section 205 bars exclusive outlets, tied-house inducements (things of value, paying for display, credit beyond usual terms, quotas), commercial bribery and consignment sales by industry members dealing with retailers in interstate commerce. The text read does not require three tiers. | None for B or C. For D and E: whether a producer selling to grocers needs a wholesaler's basic permit (27 CFR part 1 was not read) and how part 6's exceptions apply. | Federal limits on producers' dealings with grocers. | M06 | none | none | open | open |
 | M17 | Local sales tax (Tax Commission (question for staff)) | Not read: whether state-store sales carry local sales tax as grocery sales would. | Ask the Tax Commission; not modeled. | Local governments' share of the moved wine. | — | open | open | open | open |
+| M18 | Federal antitrust: a state-fixed grocer price (Sherman Act; California Retail Liquor Dealers Ass'n v. Midcal Aluminum, Inc., 445 U.S. 97 (1980)) | A state rule that fixes private sellers' resale prices escapes federal antitrust law only if it is a clearly stated state policy and the state itself actively supervises it. Midcal struck down California's wine pricing, where the state enforced prices private parties set. State stores and package agencies sell the state's own wine; a grocer would buy wine and resell it at the price the commission fixes. | Open: whether a resale price the commission sets itself meets that test, and whether the bill needs more supervision for it to. Needs a lawyer's reading; not answered here. | Whether the same-shelf-price rule can bind private grocers. | Framework point 6 | open | — | — | — |
 
 ## Count by design
 
 | Design | Changes | Open questions |
 |---|---:|---:|
-| B | 8 | 2 |
+| B | 8 | 3 |
 | C | 10 | 2 |
 | D | 10 | 3 |
 | E | 12 | 3 |
@@ -52,3 +53,4 @@ Federal law does not, in the text read, require a three-tier system: 27 U.S.C. 2
 | [27 U.S.C. § 203, Unlawful businesses without permit (LII)](https://www.law.cornell.edu/uscode/text/27/203) | LII current text | 2026-11-19 | fetch tool, no file |
 | [27 U.S.C. § 205, Unfair competition and unlawful practices (LII)](https://www.law.cornell.edu/uscode/text/27/205) | LII current text | 2026-11-19 | fetch tool, no file |
 | [27 CFR part 6, sections 6.3, 6.21, 6.41 (LII mirror; eCFR redirected)](https://www.law.cornell.edu/cfr/text/27/part-6) | LII; 6.21 notes T.D. TTB-196, 89 FR 87935 (Nov. 6, 2024) | 2026-11-19 | fetch tool, no file |
+| [California Retail Liquor Dealers Ass'n v. Midcal Aluminum, Inc., 445 U.S. 97 (1980) (LII)](https://www.law.cornell.edu/supremecourt/text/445/97) | LII opinion text | 2026-12-11 | fetch tool, no file |

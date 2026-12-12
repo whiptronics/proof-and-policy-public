@@ -42,6 +42,18 @@ describe.skipIf(!have)("the initiative's copied values against the exported data
     expect(at("ut_dabs_other_income.state_fiscal_year", fy)).toBeUndefined();
   });
 
+  it("names DABS's latest report year, and the base year is the latest the audited fund can check", () => {
+    const sales = metric("ut_dabs_liquor_sales_revenue.state_fiscal_year").filter((o) => o.value !== null);
+    const last = Math.max(...sales.map((o) => o.year));
+    const audited = metric("ut_abs_fund_sales_revenue.state_fiscal_year").filter((o) => o.value !== null);
+    expect(Math.max(...audited.map((o) => o.year))).toBe(fy);
+    if (last === fy) return expect(d.latest).toBeUndefined();
+    expect(d.latest!.fy).toBe(last);
+    expect(at("ut_dabs_liquor_sales_revenue.state_fiscal_year", last)).toBe(d.latest!.sales);
+    expect(at("ut_dabs_net_profit_general_fund.state_fiscal_year", last)).toBe(d.latest!.netProfit);
+    expect(at("ut_dabs_school_lunch_transfer.state_fiscal_year", last)).toBe(d.latest!.schoolLunch);
+  });
+
   it("matches the margin range and the wine gallons the tool uses", () => {
     const sales = metric("ut_dabs_liquor_sales_revenue.state_fiscal_year");
     const gp = metric("ut_dabs_gross_profit.state_fiscal_year");

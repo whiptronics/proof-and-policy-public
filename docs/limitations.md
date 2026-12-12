@@ -257,7 +257,7 @@ This is a research preview. Read this before using any number.
 
 ## Public funding (public-funding@1.0)
 
-- DABS's FY2025 figures are unaudited, transcribed by hand and not reviewed by a person. They cover all liquor; no
+- DABS's FY2025 figures are unaudited, entered manually by the AI assistant and not reviewed by a person. They cover all liquor; no
   wine-only public receipts exist. Page 30 and page 32 print different other income; both are kept. $19.6M of
   nonoperating items is not itemized and is shown as unreconciled.
 - The deposits DABS reports for school meals and enforcement differ from the statutory rates times its sales; the

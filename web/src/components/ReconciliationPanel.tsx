@@ -449,7 +449,7 @@ export function ReconciliationPanel() {
         ) : (
           <>Every figure here is from a saved, checksummed document; only law texts marked ◐ were read online. </>
         )}
-        Method {d.method}; figures from DABS, the state reports and the Pennsylvania audits are hand transcriptions not yet reviewed by a person. Defined in {d.config_file} and
+        Method {d.method}; figures from DABS, the state reports and the Pennsylvania audits were entered manually by the AI assistant and are not yet reviewed by a person. Defined in {d.config_file} and
         src/alcohol_data/fiscal_bridge.py.
       </p>
     </section>

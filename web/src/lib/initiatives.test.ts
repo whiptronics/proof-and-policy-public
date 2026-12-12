@@ -72,11 +72,11 @@ describe("the Utah grocery-wine initiative page", () => {
     expect(row("margin").atLow.private).toBeCloseTo(-5_597_621.16, 1);
     expect(row("avoidable").atHigh.wholesale).toBeCloseTo(-5_138_051.28, 1);
     const ceiling = r.joint.find((j) => j.id === "ceiling")!;
-    expect(ceiling.net.private).toBeCloseTo(-6_335_400.32, 1);
+    expect(ceiling.net.private).toBeCloseTo(-6_238_623.98, 1);
     expect(ceiling.net.wholesale).toBeCloseTo(-2_337_081.67, 1);
     // The same ceiling with the income statement's non-operating depreciation and interest also avoidable (p. 30).
     expect(r.ceilingAllExpenses.avoid).toBeCloseTo((81_910_000 + 18_071_000) / 551_346_000, 12);
-    expect(r.ceilingAllExpenses.net.private).toBeCloseTo(-4_846_169.21, 1);
+    expect(r.ceilingAllExpenses.net.private).toBeCloseTo(-4_749_392.87, 1);
     expect(r.ceilingAllExpenses.net.wholesale).toBeCloseTo(-847_850.56, 1);
     expect(r.ceilingAllExpenses.avoid).toBeLessThan(row("avoidable").zero.wholesale!);
   });

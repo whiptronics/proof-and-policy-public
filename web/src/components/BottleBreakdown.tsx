@@ -7,7 +7,8 @@ import { useMemo, useState } from "react";
 import { BOTTLE_METHOD, bottleScale, dabsDollar, statutoryFloor } from "../lib/bottle";
 import { BRIEFING_METHOD, designSplit, type FlowColumn } from "../lib/briefing";
 import { INITIATIVES } from "../lib/initiatives";
-import { WINE_ALTERNATIVES_METHOD, alternativesReport, type AltResult } from "../lib/wineAlternatives";
+import { PA_LICENSEE_MARGIN } from "../lib/samePrice";
+import { WINE_ALTERNATIVES_METHOD, alternativeById, alternativesReport, evaluate, type AltResult } from "../lib/wineAlternatives";
 import { SplitChart, SplitLegend } from "./BriefCharts";
 import { Go } from "./common";
 import { ChartFigure, type Row } from "./ChartFigure";
@@ -22,7 +23,7 @@ const pct = (v: number, d = 1) => `${minus((v * 100).toFixed(d))}%`;
 const DESIGNS: { id: string; label: string; law: string }[] = [
   { id: "A_target", label: "DABS design: DABS sells to grocers at today's price; the grocer adds a 28% margin", law: "Needs a grocery wine license; the markup law stays as it is" },
   { id: "C_take", label: "Private design: a wholesaler, a state charge equal to DABS's markup, and the grocer", law: "Needs a grocery wine license, private wholesale and the new charge" },
-  { id: "B20_matched", label: "Lowers state revenue: DABS sells to grocers at 80% and grocers must match the state-store price", law: "Needs a grocery wine license and a markup below the legal minimum" },
+  { id: "B20_matched", label: `Lowers state revenue: DABS sells to grocers at ${Math.round((1 - PA_LICENSEE_MARGIN.value) * 100)}% and grocers must match the state-store price`, law: "Needs a grocery wine license and a markup below the legal minimum" },
 ];
 
 function basisOf(seg: string, r: AltResult | null): string {
@@ -54,7 +55,10 @@ export function BottleBreakdown() {
   const [landed, setLanded] = useState(10);
   const data = INITIATIVES[0].worked.data;
   const alt = useMemo(() => alternativesReport(), []);
-  const results = DESIGNS.map((d) => alt.results.find((r) => r.def.id === d.id)!);
+  // The same-shelf-price design at the headline's margin, not the alternatives report's 20%.
+  const results = DESIGNS.map((d) =>
+    d.id === "B20_matched" ? evaluate(alternativeById(d.id), { discount: PA_LICENSEE_MARGIN.value }) : alt.results.find((r) => r.def.id === d.id)!,
+  );
   const today = results[0].fixed.stack.today;
   const k = bottleScale(today, landed);
   const cols: FlowColumn[] = designSplit(
@@ -108,8 +112,8 @@ export function BottleBreakdown() {
         </li>
         <li>
           <strong>The markup is part of the price, not a tax, and not profit.</strong> DABS charges it as the seller; sales tax is the tax,
-          added at the register. Out of the markup DABS pays its stores, staff and warehouse, then the school-meals and other transfers, and
-          what is left reaches the General Fund as net profit.
+          added at the register. Out of the markup DABS pays its stores, staff and warehouse, then the school-meals and other transfers and
+          non-operating items such as depreciation, and what is left reaches the General Fund as net profit.
         </li>
       </ul>
 

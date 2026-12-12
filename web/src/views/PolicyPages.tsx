@@ -198,8 +198,9 @@ function FrameworkPage() {
       <section className="panel" aria-labelledby="fw-h">
         <h2 id="fw-h">Proposed Utah framework</h2>
         <p className="lede">
-          None of the four alternatives meets every constraint, so the framework builds on the best-supported one, DABS wholesale, and says what
-          would have to be true for it to work.
+          The five designs compared are today's system and four alternatives: DABS as the grocers' wholesaler (B), licensed private wholesalers (C),
+          producers supplying grocers directly (D) and a mix (E). None of the four meets every constraint, so the framework builds on the
+          best-supported one, DABS wholesale, and says what would have to be true for it to work.
         </p>
         <p className="small muted">{STATUS_NOTE}</p>
         <ol className="findings">

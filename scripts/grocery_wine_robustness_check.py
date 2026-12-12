@@ -43,7 +43,8 @@ NON_OPERATING = 17_469_000 + 602_000  # amortization and depreciation; interest 
 # The audited State of Utah ACFR FY2025 (p. 50, Alcoholic Beverage Services) reports different amounts for the fund:
 # depreciation and amortization 5,331 (inside its operating expenses) and interest expense 2,422 ($ thousands).
 NON_OPERATING_ACFR = 5_331_000 + 2_422_000
-MARGIN_FY2021 = 235_239_000 / 517_390_000  # the lowest gross margin in the dataset's DABS series (FY2021)
+# The lowest gross margin in the dataset's DABS series: FY2026 (FY2021's 45.47% was the lowest before FY2026 was added).
+MARGIN_LOW = 246_822_000 / 545_421_000
 # DABS FY2026 monthly Sales Analysis Reports, item rows by class (scripts/dabs_wine_class_mix.py).
 WINE_FY2026 = 182_331_954.71
 STILL_TABLE_FY2026 = 141_949_120.54
@@ -110,9 +111,9 @@ def tax_at(k: float) -> float:
 joint = {
     # favorable: every salary avoidable; private supply also stops delivery; the lowest reported margin
     "favourable": (
-        net1(m_=MARGIN_FY2021, v_=avoid_high + delivery),
+        net1(m_=MARGIN_LOW, v_=avoid_high + delivery),
         net2(v_=avoid_high),
-        tax_at(MARGIN_FY2021 - avoid_high - delivery + N / S),
+        tax_at(MARGIN_LOW - avoid_high - delivery + N / S),
         avoid_high - N / S,
     ),
     "unfavourable": (
@@ -123,15 +124,15 @@ joint = {
     ),
     # every operating expense avoidable and no new costs: an accounting ceiling, not a saving
     "ceiling": (
-        net1(m_=MARGIN_FY2021, v_=avoid_ceiling, N_=0),
+        net1(m_=MARGIN_LOW, v_=avoid_ceiling, N_=0),
         net2(v_=avoid_ceiling, N_=0),
-        tax_at(MARGIN_FY2021 - avoid_ceiling),
+        tax_at(MARGIN_LOW - avoid_ceiling),
         avoid_ceiling,
     ),
 }
 # An extreme arithmetic comparison, not a saving: the same ceiling with depreciation and interest also avoidable.
-ceiling_all = (net1(m_=MARGIN_FY2021, v_=avoid_all, N_=0), net2(v_=avoid_all, N_=0))
-ceiling_all_acfr = (net1(m_=MARGIN_FY2021, v_=avoid_all_acfr, N_=0), net2(v_=avoid_all_acfr, N_=0))
+ceiling_all = (net1(m_=MARGIN_LOW, v_=avoid_all, N_=0), net2(v_=avoid_all, N_=0))
+ceiling_all_acfr = (net1(m_=MARGIN_LOW, v_=avoid_all_acfr, N_=0), net2(v_=avoid_all_acfr, N_=0))
 
 # ----- sales tax ----------------------------------------------------------------------------------------------------------
 # At matched prices the rate drops out of the net change. If DABS's sales to licensees carry no sales tax, today's
@@ -192,19 +193,19 @@ EXPECTED = {
     "share_high_2": -7_417_186.92,
     "avoid_high_2": -5_138_051.28,
     "margin_small_1": -5_597_621.16,
-    "favourable_1": -8_661_111.46,
+    "favourable_1": -8_564_335.12,
     "favourable_2": -5_138_051.28,
-    "favourable_tax": 0.5559047011,
+    "favourable_tax": 0.5507655166,
     "favourable_discount": 0.0869177887,
     "unfavourable_1": -13_342_856.81,
     "unfavourable_tax": 0.8529725275,
     "unfavourable_discount": 0.0117707849,
-    "ceiling_1": -6_335_400.32,
+    "ceiling_1": -6_238_623.98,
     "ceiling_2": -2_337_081.67,
-    "ceiling_tax": 0.4411320531,
+    "ceiling_tax": 0.4367220225,
     "ceiling_discount": 0.1485636968,
     "ceiling_all_avoid": 0.1813398483,
-    "ceiling_all_1": -4_846_169.21,
+    "ceiling_all_1": -4_749_392.87,
     "ceiling_all_2": -847_850.56,
 }
 

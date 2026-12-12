@@ -17,8 +17,8 @@ import { headline } from "../lib/framework";
 import { INITIATIVES, initiativeFigures } from "../lib/initiatives";
 import { CONSUMER_ACCESS as A } from "../lib/consumerAccess.generated";
 import { defaultDesignsReport } from "../lib/policyDesigns";
-import { defaultSamePriceReport } from "../lib/samePrice";
-import { WINE_ALTERNATIVES_METHOD, alternativesReport } from "../lib/wineAlternatives";
+import { PA_LICENSEE_MARGIN, defaultSamePriceReport } from "../lib/samePrice";
+import { WINE_ALTERNATIVES_METHOD, alternativeById, alternativesReport, evaluate } from "../lib/wineAlternatives";
 import { useData } from "../lib/data";
 import type { Manifest } from "../lib/types";
 import { navigate, pickOne, useParams } from "../lib/url";
@@ -58,7 +58,9 @@ export function BriefingView() {
   const get = (id: string) => alt.results.find((r) => r.def.id === id)!;
   const keepA = get("A_target");
   const keepC = get("C_take");
-  const trapB = get("B20_matched");
+  // The same-shelf-price design at the headline's margin (DABS sells to grocers at 90%), not the alternatives report's 20%.
+  const sameB = useMemo(() => evaluate(alternativeById("B20_matched"), { discount: PA_LICENSEE_MARGIN.value }), []);
+  const toGrocers = pct(1 - PA_LICENSEE_MARGIN.value);
   const R = get(DESIGN_IDS[des]);
   const c = f.comparison;
   const demand = (r: typeof keepA, id: string) => r.demand.find((d) => d.id === id)!.net;
@@ -69,7 +71,7 @@ export function BriefingView() {
     [
       { id: "dabs", label: "Grocery wine, DABS design: DABS sells to grocers at today's price", law: "Needs a grocery wine license; the markup law stays as it is", stack: keepA.fixed.stack },
       { id: "private", label: "Grocery wine, private design: a state charge equal to DABS's markup", law: "Needs a grocery wine license, private wholesale and the new charge", stack: keepC.fixed.stack },
-      { id: "matched_80", label: "Same shelf price: DABS sells to grocers at 80% and grocers charge today's price", law: "Needs a grocery wine license and a grocer price below the markup floor", stack: trapB.fixed.stack },
+      { id: "same_price", label: `Same shelf price: DABS sells to grocers at ${toGrocers} and grocers charge today's price`, law: "Needs a grocery wine license and a grocer price below the markup floor", stack: sameB.fixed.stack },
     ],
     { label: "Today: state liquor store", law: "Current law" },
   );
@@ -79,6 +81,7 @@ export function BriefingView() {
   const fundsNeed = -keepC.fixed.ledger.allocations.funds;
   const methods = `${BRIEFING_METHOD}; ${WINE_ALTERNATIVES_METHOD}`;
   const fy = init.worked.data.fy;
+  const latest = init.worked.data.latest;
   const hd = useMemo(() => headline(defaultDesignsReport()), []);
   const sp = defaultSamePriceReport();
   const man = useData<Manifest>("manifest.json");
@@ -221,7 +224,7 @@ export function BriefingView() {
             <>
               Each bar adds up to what the shopper pays. Teal is the state: solid for DABS's markup income, hatched for the state charge and sales
               tax. In both designs the state's part is at least as large as today, and the grocer's margin is added on top. The last bar is the
-              same-shelf-price design at a 20% margin: the price stays the same, so the grocer's margin comes out of the state's part.
+              same-shelf-price design at the headline's {pct(PA_LICENSEE_MARGIN.value)} grocer margin: the price stays the same, so the grocer's margin comes out of the state's part.
             </>
           }
           readingText="Each bar adds up to what the shopper pays. Solid teal is DABS's markup income (before its store costs, not profit); hatched teal is the state charge and sales tax; orange shades are the sellers' gross margins; gray is the cost of the wine. In both designs the state's part is at least today's; in the last bar it shrinks."
@@ -619,17 +622,25 @@ export function BriefingView() {
       <section className="panel" aria-labelledby="br-assume">
         <h3 id="br-assume">What the figures assume</h3>
         <p className="small">
-          The worked example's inputs, what each rests on and how far it moves that example's result. The two designs share its wine sales, wine
-          margin, households' share, the 30% that moves and the tax and deposit rates; their own inputs ({withArticle(pct(c.settings.grocerMargin))} grocer
-          margin, {withArticle(pct(c.settings.wholesalerMargin, 1))} wholesaler margin and store savings of 2.3¢ per dollar) are listed with every design in
-          the full analysis. A published source can still have been transcribed wrongly: none of these values has yet been checked by a person.
+          The inputs both designs use, and what each rests on. The charts also count store savings of 2.3¢ per dollar that moves; the headline
+          counts none. A published source can still have been transcribed wrongly: none of these values has yet been checked by a person.
         </p>
-        <AssumptionRegister init={init} f={f} />
+        <AssumptionRegister init={init} f={f} shared />
         <h4>How current the figures are</h4>
         <ul className="small source-list">
           <li>
-            DABS's accounts: the FY{fy} annual report (the year to June 30, {fy}; unaudited). The FY{fy + 1} annual report is not in the dataset
-            yet.
+            DABS's accounts: the FY{fy} annual report (the year to June 30, {fy}; unaudited), the latest year the state's audited accounts can
+            check.
+            {latest ? (
+              <>
+                {" "}
+                DABS's FY{latest.fy} report is in the dataset, and the <Go to={{ v: "scenario", fy: String(latest.fy) }}>scenario tool</Go> can use it:
+                sales of {amount(latest.sales)}, {pct(1 - latest.sales / init.worked.data.sales, 1)} less than FY{fy}, and {amount(latest.netProfit)} for
+                the General Fund against {amount(init.worked.data.statement.netProfit)}. The audited FY{latest.fy} accounts are not published yet.
+              </>
+            ) : (
+              " The next annual report is not in the dataset yet."
+            )}
           </li>
           <li>Wine's share of DABS's sales: the monthly Sales Analysis Reports, July {fy} to June {fy + 1}.</li>
           <li>Utah law: the statutes as read on {man.data ? longDate(man.data.dataset.law_as_of_date) : "the dataset's law date"}; a later session can change them.</li>

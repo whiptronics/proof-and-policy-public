@@ -70,7 +70,7 @@ export function frameworkDoc(r: PolicyDesignsReport = defaultDesignsReport()): s
     "",
     STATUS("`web/src/lib/framework.ts`"),
     "",
-    `None of the four alternatives to today (B to E) meets all three constraints (the state breaking even with no savings under every convenience limit, a grocery price within ${pct(r.constraints.maxPremium, 0)} of a state store, and a grocer margin of at least ${pct(r.constraints.minGrocerMargin, 0)}). The framework is built on design B, the best-supported one, and says what would have to be true for it to work: ${r.selected.whatWouldNeedToChange.length} conditions, listed at the end.`,
+    `None of the four alternatives to today (B, DABS wholesale; C, private wholesale; D, direct supply from producers; E, a mix) meets all three constraints (the state breaking even with no savings under every convenience limit, a grocery price within ${pct(r.constraints.maxPremium, 0)} of a state store, and a grocer margin of at least ${pct(r.constraints.minGrocerMargin, 0)}). The framework is built on design B, the best-supported one, and says what would have to be true for it to work: ${r.selected.whatWouldNeedToChange.length} conditions, listed at the end.`,
     "",
     "## The fourteen points",
     "",

@@ -155,7 +155,7 @@ Census's receipts (FY2025: the audited fund's sales in the FY2025 ACFR, because 
 | 2024 | 578,856 or 583,836 | 10% + 1.695% | 57,886 + 9,812 (or 58,384 + 9,896) | 67,706 + 9,812 | 493,645 | 17,514 (or 21,911) | 7,693 (or 12,673) |
 | 2025 | 551,346 | 10% + 1.695% | 55,135 + 9,345 | 56,897 + 9,600 | 486,942 (audited) | −76 | −2,093 |
 
-Every figure is from a saved, pinned document (DABS reports and the ACFR transcribed by hand, not yet reviewed by a
+Every figure is from a saved, pinned document (DABS reports and the ACFR entered manually by the AI assistant, not yet reviewed by a
 person). Twelve of the fourteen years are within $0.15 million on at least one variant (FY2013
 to the thousand). FY2012-FY2013 reconcile only on the reported deposits, which are 10.51-10.55% and 1.05% of sales
 net of taxes, as if computed on sales plus DABS's sales-tax line (within $0.07 million in FY2013, $1.4 million in
@@ -332,7 +332,7 @@ documents", which overstated it: the comparison as first published is clarified,
 needs an explanation).* DABS's 87th
 and 88th reports and the FY2022 and FY2023 ACFRs were downloaded through the desktop app's browser (the bytes the sites
 served, SHA-256 checked in the page and on disk), saved in `../Repeal Title 32B Utah` and pinned
-(`utah_dabs_annual_report_fy2022`, `_fy2023`; `utah_acfr_fy2022`, `_fy2023`). 110 values were transcribed by hand
+(`utah_dabs_annual_report_fy2022`, `_fy2023`; `utah_acfr_fy2022`, `_fy2023`). 110 values were entered manually by the AI assistant
 (`extracted_unreviewed`); every ACFR and 87th-report value was found in the PDF's text layer, and the 88th report's
 image pages were read from rendered pages and checked by their own subtotals. All six online readings match the saved
 pages and now point to records; none is left unchecked.

@@ -51,7 +51,7 @@ export function CaseView() {
       <section className="panel" aria-labelledby="case-h">
         <h2 id="case-h">{c.title}</h2>
         <p className="small">
-          <span className="tag">{words(c.status)}</span> {c.question}
+          <span className="tag">{words(c.status)}</span> {c.question}{c.missing.length > 0 && " Some of the data it would need are missing; the list is under Missing below."}
         </p>
         <div className="note small">
           Descriptive before-and-after view. It does not estimate the reform's effect: the comparison states are not shown

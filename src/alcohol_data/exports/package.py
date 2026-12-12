@@ -207,7 +207,7 @@ def package_release(version: str, config: Path) -> Path:
         "limitations": [
             "Research preview: coverage is partial and declared per series in docs/coverage-report.md.",
             f"{conflicts} preferred cells are unresolved conflicts between tables in the same Utah DABS report.",
-            f"{manual} Utah DABS values were transcribed by hand (Claude) and await maintainer review.",
+            f"{manual} Utah DABS values were entered manually by the AI assistant (Claude) and await maintainer review.",
             "Policy intervals by legal review status: "
             + ", ".join(f"{s} {n}" for s, n in policies)
             + " (machine_assisted_review is not a human review).",

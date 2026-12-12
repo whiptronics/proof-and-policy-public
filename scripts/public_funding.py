@@ -1,7 +1,7 @@
 """Observed figures for the public funding page ("Where the Money Goes", ?v=funding).
 
 Writes web/src/lib/publicFunding.generated.ts from pinned sources only:
-  - DABS's FY2025 annual report, as transcribed by hand in data/curated/manual_observations.csv (pages 30 and 32;
+  - DABS's FY2025 annual report, as entered manually by the AI assistant in data/curated/manual_observations.csv (pages 30 and 32;
     unaudited and not reviewed by a person). Both printings are kept where they differ.
   - The Utah Code sections that send liquor revenue to public accounts (32B-2-301, -304, -305, -306), read from the
     pinned version files. Every ledger row quotes the statute, and the quote must appear in the saved text.

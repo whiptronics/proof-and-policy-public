@@ -110,7 +110,9 @@ function facts(dec: Map<Key, DecodedMetric>, fyParam: string, pol: PolicyData): 
     const why = ok ? null : `${!s || s.value === null ? `liquor sales ${s ? words(s.missing_reason) : "not transcribed"}` : ""}${!g || g.value === null ? `${!s || s.value === null ? "; " : ""}gross profit ${g ? words(g.missing_reason) : "not transcribed"}` : ""}`;
     return { fy, ok, why };
   });
-  const fy = fyOptions.find((o) => String(o.fy) === fyParam && o.ok)?.fy ?? fyOptions.find((o) => o.ok)?.fy ?? years[0];
+  // Default: the latest year whose DABS figures can be checked against the audited fund (docs/fiscal-reconciliation.md).
+  const audited = (y: number) => ut("audited").some((o) => o.year === y && o.value !== null);
+  const fy = fyOptions.find((o) => String(o.fy) === fyParam && o.ok)?.fy ?? fyOptions.find((o) => o.ok && audited(o.fy))?.fy ?? fyOptions.find((o) => o.ok)?.fy ?? years[0];
   const at = (k: Key, y: number) => ut(k).find((o) => o.year === y && o.value !== null);
   // NIAAA is calendar-year: use the latest year that ends inside the fiscal year or before it.
   const calYears = ut("gallons").filter((o) => o.value !== null && o.year <= fy).map((o) => o.year);
@@ -261,7 +263,7 @@ function toInputs(d: Draft, f: Facts): { x: ScenarioInputs; rows: InputRow[] } {
             ) : (
               <>
                 DABS's off-premise share of its sales, {obsLink("offPremise", f.offPremise, `annual report FY${f.offPremise!.year}, p. 18`)}
-                {f.offPremise!.year !== f.fy ? ` (the only year published; the base year is FY${f.fy})` : ""}
+                {f.offPremise!.year !== f.fy ? ` (the latest year DABS printed consistently; the base year is FY${f.fy})` : ""}
               </>
             ),
           note: `All products, applied to wine: an assumption. ${HOUSEHOLD_NOTE}`,
@@ -1700,7 +1702,7 @@ interface RatesNow extends DepositRates {
  * baseline). The audited fund's sales are a cross-check and never an input; the monthly reports' tax basis stays out. */
 function baselineRows(f: Facts, x: ScenarioInputs, d: Draft, rates: RatesNow | null): BaselineRow[] {
   const pct = (v: number | null | undefined, k = 1) => (v === null || v === undefined ? "—" : `${minus((v * 100).toFixed(k))}%`);
-  const unrev = "transcribed by hand, not reviewed by a person";
+  const unrev = "entered manually by the AI assistant, not reviewed by a person";
   const link = (key: Key, o: Obs | undefined, label: string) => (o ? <RecordLink rec={`obs:${M[key]}:${o.observation_id}`}>{label}</RecordLink> : "not in the dataset");
   const rows: BaselineRow[] = [
     {
@@ -1828,7 +1830,9 @@ function baselineRows(f: Facts, x: ScenarioInputs, d: Draft, rates: RatesNow | n
 /** Why the base year is or is not a good one for the comparison (docs/fiscal-reconciliation.md). */
 function baseYearNote(fy: number): string {
   if (fy === 2025)
-    return "Why FY2025: it is the latest year with a single DABS sales figure, and DABS's sales less the two statutory deposits match the audited fund's sales within $0.08 million. FY2024 has two DABS sales figures, and FY2023-FY2024 carry an unexplained gap of about $16 million against the audited fund. The wine share is from FY2026, the only complete year of monthly reports.";
+    return "Why FY2025: it is the latest year that can be checked against the state's audited accounts, and DABS's sales less the two statutory deposits match the audited fund's sales within $0.08 million. The audited accounts for FY2026 are not published yet. FY2024 has two DABS sales figures, and FY2023-FY2024 carry an unexplained gap of about $16 million against the audited fund. The wine share is from FY2026, the only complete year of monthly reports.";
+  if (fy === 2026)
+    return "Caution: FY2026 is DABS's latest report, but the state's audited accounts for FY2026 are not published yet, so its figures are not yet checked against them. FY2025 is the latest year that is. DABS's FY2026 report also prints its on-premise and off-premise shares the other way round from every earlier year, so the households' share stays FY2025's.";
   if (fy === 2023 || fy === 2024)
     return `Caution: FY${fy} sits in the unexplained FY2023-FY2024 gap of about $16 million between DABS's figures and the audited fund${fy === 2024 ? ", and DABS prints two FY2024 sales figures" : ""}. FY2025 is the better base year for the comparison.`;
   return `FY${fy} reconciles with Census's receipts after the two deposits, but it is older than FY2025, and the wine share offered is from FY2026. FY2025 is the better base year for the comparison.`;

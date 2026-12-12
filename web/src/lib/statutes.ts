@@ -30,6 +30,7 @@ export const LAW_SOURCES: LawSource[] = [
   { id: "us_27_203", title: "27 U.S.C. § 203, Unlawful businesses without permit (LII)", url: "https://www.law.cornell.edu/uscode/text/27/203", version: "LII current text", read: "2026-11-19", sha16: null },
   { id: "us_27_205", title: "27 U.S.C. § 205, Unfair competition and unlawful practices (LII)", url: "https://www.law.cornell.edu/uscode/text/27/205", version: "LII current text", read: "2026-11-19", sha16: null },
   { id: "cfr_27_6", title: "27 CFR part 6, sections 6.3, 6.21, 6.41 (LII mirror; eCFR redirected)", url: "https://www.law.cornell.edu/cfr/text/27/part-6", version: "LII; 6.21 notes T.D. TTB-196, 89 FR 87935 (Nov. 6, 2024)", read: "2026-11-19", sha16: null },
+  { id: "us_midcal", title: "California Retail Liquor Dealers Ass'n v. Midcal Aluminum, Inc., 445 U.S. 97 (1980) (LII)", url: "https://www.law.cornell.edu/supremecourt/text/445/97", version: "LII opinion text", read: "2026-12-11", sha16: null },
 ];
 
 export interface StatuteRow {
@@ -235,6 +236,17 @@ export const STATUTE_ROWS: StatuteRow[] = [
     dependencies: "—",
     by: ALL("unresolved"),
     source: "ut_pinned",
+  },
+  {
+    id: "M18",
+    provision: "Federal antitrust: a state-fixed grocer price",
+    cite: "Sherman Act; California Retail Liquor Dealers Ass'n v. Midcal Aluminum, Inc., 445 U.S. 97 (1980)",
+    effect: "A state rule that fixes private sellers' resale prices escapes federal antitrust law only if it is a clearly stated state policy and the state itself actively supervises it. Midcal struck down California's wine pricing, where the state enforced prices private parties set. State stores and package agencies sell the state's own wine; a grocer would buy wine and resell it at the price the commission fixes.",
+    change: "Open: whether a resale price the commission sets itself meets that test, and whether the bill needs more supervision for it to. Needs a lawyer's reading; not answered here.",
+    purpose: "Whether the same-shelf-price rule can bind private grocers.",
+    dependencies: "Framework point 6",
+    by: { B: "unresolved" },
+    source: "us_midcal",
   },
 ];
 

@@ -248,9 +248,9 @@ margin, the avoided cost, the two levers and prices can change the sign.
 | Store cost avoided, 2.3¢ to 9.8¢ | −$13.3M to −$9.9M | −$8.6M to −$5.1M |
 | Gross margin, 32.9% to 47.2% | −$5.6M to −$12.1M | −$7.3M (no effect) |
 | New costs, $0 to $1M | −$11.6M to −$12.6M | −$6.8M to −$7.8M |
-| Documented bounds together: cost 2.3¢ to 9.8¢ (plus 1.0¢ of delivery for private supply), margin 47.2% to 45.5% | −$13.3M to −$8.7M | −$8.6M to −$5.1M |
-| Every operating expense avoidable (14.9¢), margin 45.5%, no new costs: arithmetic only | −$6.3M | −$2.3M |
-| Extreme arithmetic comparison, not a saving: as above, with the DABS report's depreciation and interest also treated as avoidable (18.1¢) | −$4.8M | −$0.8M |
+| Documented bounds together: cost 2.3¢ to 9.8¢ (plus 1.0¢ of delivery for private supply), margin 47.2% to 45.3% | −$13.3M to −$8.6M | −$8.6M to −$5.1M |
+| Every operating expense avoidable (14.9¢), margin 45.3%, no new costs: arithmetic only | −$6.2M | −$2.3M |
+| Extreme arithmetic comparison, not a saving: as above, with the DABS report's depreciation and interest also treated as avoidable (18.1¢) | −$4.7M | −$0.8M |
 
 Every tested value and combination loses money in both reference structures when only existing wine purchases move. The last row is an extreme arithmetic
 comparison, not an attainable saving and not a sign that the proposal nearly pays for itself: depreciation is not a
@@ -280,7 +280,7 @@ would accept that is not established here. "Under current law" is a reading of U
 ### The assumptions examined
 
 1. **The all-product margin applied to wine.** DABS's FY2025 gross margin is 47.2% across all products; its reported
-   margin ranged from 45.5% (FY2021) to 47.2% (FY2025). The 88.5% minimum wine markup implies 46.95% for wine sold at
+   margin ranged from 45.3% (FY2026, added 2026-12-11) to 47.2% (FY2025). The 88.5% minimum wine markup implies 46.95% for wine sold at
    the floor; small-producer wine carries a 49% markup (32.9%), and only sales to military installations carry less
    (at least 17%). With DABS supply the margin cancels at matched prices, because the state keeps m − d instead of m
    on each dollar that moves. With private supply a lower wine margin

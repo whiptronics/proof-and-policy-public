@@ -284,7 +284,7 @@ peer:
     Board sells wine and spirits through Fine Wine & Good Spirits stores, online and to licensees. Pennsylvania collects
     an 18% liquor tax and 6% sales tax on its sales, which its sales figure excludes; Utah has no separate liquor tax,
     and the statutory deposits sit inside DABS's sales. Utah's figures are DABS's own (unaudited); Pennsylvania's are
-    the Auditor General's audited statements. Both are saved and pinned, transcribed by hand and not yet reviewed by a
+    the Auditor General's audited statements. Both are saved and pinned, entered manually by the AI assistant and not yet reviewed by a
     person.
   rows:
     - id: census_receipts

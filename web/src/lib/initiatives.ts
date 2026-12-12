@@ -49,7 +49,7 @@ export interface Initiative {
     data: WorkedData;
     rates: DepositRates;
     swap: SubstitutionInputs;
-    assumptions: { item: string; value: string; basis: EvidenceClass; /** The robustness row that tests it (SizeRow.id). */ range?: string }[];
+    assumptions: { item: string; value: string; basis: EvidenceClass; /** The robustness row that tests it (SizeRow.id). */ range?: string; /** Used only by the worked example, not by the two designs the briefing compares. */ exampleOnly?: true }[];
   };
   choices: { question: string; options: string }[];
   questions: { who: string; ask: string }[];
@@ -87,6 +87,10 @@ export interface WorkedData {
    * Fund. The five-year summary (p. 32) prints other income as `otherIncomeSummary` and does not reproduce the printed
    * net profit; the dataset keeps both and resolves neither (docs/fiscal-reconciliation.md). */
   statement: { cost: number; otherIncome: number; netOperatingIncome: number; nonOperatingNet: number; netProfit: number; otherIncomeSummary: number };
+  /** DABS's latest annual report when it is newer than the base year: sales and the General Fund transfer. The base
+   * year stays the latest one the audited fund can check (docs/fiscal-reconciliation.md). `schoolLunch` is the five-year
+   * summary's "Less School Lunch/Uniform School Fund" line (ut_dabs_school_lunch_transfer). */
+  latest?: { fy: number; sales: number; netProfit: number; schoolLunch: number };
 }
 
 const FY2025_SALES = 551_346_000;
@@ -117,9 +121,10 @@ export const INITIATIVES: Initiative[] = [
         wineGallons: 3_297_940,
         wineGallonsYear: 2024,
         expenses: { card: 8_403_000, agency: 3_474_000, bags: 680_000, wages: 41_432_000, delivery: 5_767_000, total: 81_910_000, nonOperating: 17_469_000 + 602_000 },
-        marginRange: { low: 235_239_000 / 517_390_000, high: FY2025_GROSS_PROFIT / FY2025_SALES, lowYear: 2021, highYear: 2025 },
+        marginRange: { low: 246_822_000 / 545_421_000, high: FY2025_GROSS_PROFIT / FY2025_SALES, lowYear: 2026, highYear: 2025 },
         wineMix: { stillTable: 141_949_120.54 / 182_331_954.71, ciderOverWine: 3_875_021.12 / 182_331_954.71 },
         statement: { cost: 291_057_000, otherIncome: 8_237_000, netOperatingIncome: 186_616_000, nonOperatingNet: -86_151_000, netProfit: 100_465_000, otherIncomeSummary: 6_569_000 },
+        latest: { fy: 2026, sales: 545_421_000, netProfit: 92_994_000, schoolLunch: 56_064_000 },
       },
       rates: { school: 0.1, enforcement: 0.01695 },
       swap: { swap: 0, grocery: 1, beerPrice: 12, beerTax: 13.35, wineAbv: 0.118, beerAbv: 0.048, beerGallons: 26_660_000 },
@@ -129,11 +134,11 @@ export const INITIATIVES: Initiative[] = [
         { item: "Wine's share of sales", value: "33.5%, summed by product class from the FY2026 monthly reports; the FY2025 report shows 33% ($184.1 million)", basis: "calculated", range: "share" },
         { item: "Households' share of wine purchases", value: "82%, DABS's FY2025 all-product off-premise share (annual report, p. 18)", basis: "proxy", range: "eligible" },
         { item: "Household purchases that move to grocers", value: "30%", basis: "illustrative", range: "shift" },
-        { item: "Grocery prices", value: "the same as state-store prices (matched)", basis: "illustrative" },
-        { item: "Replacement tax (private structure)", value: "20% of the sellers' price", basis: "policy" },
-        { item: "DABS's price to grocers (wholesale structure)", value: "80% of the shelf price; the other 20% is the grocer's margin", basis: "policy" },
-        { item: "Store cost avoided", value: "5 cents per dollar that moves", basis: "illustrative", range: "avoidable" },
-        { item: "New licensing and enforcement cost", value: "$500,000 a year", basis: "illustrative", range: "newCosts" },
+        { item: "Grocery prices", value: "the same as state-store prices (matched)", basis: "illustrative", exampleOnly: true },
+        { item: "Replacement tax (private structure)", value: "20% of the sellers' price", basis: "policy", exampleOnly: true },
+        { item: "DABS's price to grocers (wholesale structure)", value: "80% of the shelf price; the other 20% is the grocer's margin", basis: "policy", exampleOnly: true },
+        { item: "Store cost avoided", value: "5 cents per dollar that moves", basis: "illustrative", range: "avoidable", exampleOnly: true },
+        { item: "New licensing and enforcement cost", value: "$500,000 a year", basis: "illustrative", range: "newCosts", exampleOnly: true },
         { item: "School-meals and enforcement deposits", value: "10% and 1.695% of total gross revenue from liquor sales (Utah Code §§ 32B-2-304(5), 32B-2-305(4))", basis: "source" },
         { item: "Sellers' average margins", value: "28.0% for grocers and 29.5% for alcohol wholesalers, of their own sales (Census, 2022, national, all products)", basis: "proxy" },
       ],

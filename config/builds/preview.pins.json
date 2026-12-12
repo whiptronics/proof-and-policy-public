@@ -2911,6 +2911,14 @@
     "sha256": "ed35073d08904971edce24ecb07070e1472a6cb32b5b31fba5d37ff1cffbbf63",
     "url": "https://abs.utah.gov/wp-content/uploads/90th_Annual_Report_2025.pdf"
   },
+  "utah_dabs_annual_report_fy2026": {
+    "bytes": 8943279,
+    "edition": "2026 Annual Report (91st), fiscal year 2026 (July 1, 2025 - June 30, 2026)",
+    "filename": "DABS-2026-Annual-Report.pdf",
+    "retrieved_at": "2026-12-12T00:50:47Z",
+    "sha256": "dae4a2e597f8c061a641a372f8842b7178cdbb98bb2907b8832cf826b9b8fa72",
+    "url": "https://abs.utah.gov/wp-content/uploads/DABS-2026-Annual-Report.pdf"
+  },
   "utah_dabs_pa_compensation_fy2027": {
     "bytes": 209764,
     "edition": "Package Agency Compensation - FY27, Type 2 / Type 3 grid, rev. 07-2026 (one page)",

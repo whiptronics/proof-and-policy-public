@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.6.6: DABS's FY2026 report, and fixes from a press-readiness review (2026-12-11)
+
+Prepared by Claude; not reviewed by a person. Data values were added (DABS's FY2026 annual report), two robustness
+bounds moved by about $0.1M, and some wording changed. The headline figures did not change.
+
+- **DABS's FY2026 annual report is in the dataset** (the maintainer, on a press-readiness review of the website:
+  "Yes, start fixes"). 35 values from its income statement (p. 31), five-year summary (p. 33, the FY2026 column only)
+  and operations summary, entered manually by the AI assistant and not reviewed by a person. Its earlier years'
+  columns were not entered: as the newest edition they would replace earlier figures, and the report misprints
+  FY2023's school-meals transfer as FY2022's.
+  - The headline stays on FY2025, the latest year the state's audited accounts can check; the audited FY2026 accounts
+    are not published yet. The scenario tool opens on the latest year with audited figures and offers FY2026 with a
+    caution note. The two-minute case and Public Funding say what FY2026 shows: sales of $545.4M (1.1% below FY2025),
+    $93.0M for the General Fund and $56.1M for school meals.
+  - Page 19 prints the on-premise and off-premise shares the other way round from every earlier report (off-premise
+    22%). Both are recorded as an unresolved conflict, and the households' share stays FY2025's 82%.
+  - FY2026's gross margin, 45.3%, is the lowest DABS has reported. It replaces FY2021's as the low end of the worked
+    example's margin range, so the robustness bounds that use it move by about $0.1M (the ceiling case is now
+    −$6.2M, was −$6.3M).
+- **The two-minute case's "What the figures assume"** lists only the inputs both designs share, without the October
+  worked example's sensitivity column (its −$16.0M to −$5.0M) and the five inputs only that example uses.
+- **Fixes from the same review** (the maintainer: "Yes, do 5–15"). No figure changed.
+  - Start here says the maintainer supports the change and that the research reports the results that hurt the case
+    along with the ones that help, instead of "it does not campaign for one". Its tagline and research card say what
+    grocery wine would cost or save the state, instead of "protecting state revenue" and "keep Utah's revenue whole".
+  - The peer-reviewed Tennessee study is cited as partly funded by FMI, the food retailers' trade association, as its
+    funding statement says.
+  - "Transcribed by hand" now says the values were entered manually by the AI assistant, on every page, legend and
+    note.
+  - The $10 bottle's $2.96 is labeled "school meals, other transfers and non-operating items such as depreciation".
+  - The two grocery counts are explained where each appears: 459 SNAP-authorized food stores for distances, 411 Census
+    grocery establishments for license fees. The distances assume every store would sell wine.
+  - The change matrix adds M18, an open federal antitrust question: whether a grocer price the commission fixes meets
+    the active-supervision test of *Midcal* (1980). Design B now leaves three legal questions open, not two.
+  - The two-minute case's same-shelf-price bars use the headline's 90% DABS price, not 80%.
+  - The framework and Five designs pages name the four alternatives to today.
+  - The Tennessee example is labeled a descriptive example and points to its list of missing data, instead of
+    "incomplete".
+
 ## 0.6.5: Light by default, and a first visit that makes sense faster (2026-12-02)
 
 Prepared by Claude; not reviewed by a person. No data value, figure or finding changed; some wording did.

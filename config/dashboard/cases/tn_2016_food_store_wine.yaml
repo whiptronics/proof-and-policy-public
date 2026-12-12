@@ -6,7 +6,7 @@
 # sentence false fails the test suite instead of leaving the sentence on the page.
 case_id: tn_2016_food_store_wine
 title: "Tennessee, 2016: wine sales in retail food stores (local option)"
-status: descriptive_example_incomplete
+status: descriptive_example
 question: >-
   When Tennessee let retail food stores sell wine (licenses from 2016-07-01, where a local referendum had
   passed), what happened to state alcohol tax receipts, apparent wine consumption and reported drinking,

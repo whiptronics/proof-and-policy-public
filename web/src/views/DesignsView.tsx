@@ -173,7 +173,7 @@ export function DesignsView() {
         </p>
         <p className="lede">
           Who supplies the grocers, and where the state's take sits, decide the result. With no store costs counted as saved, none of the four
-          alternatives meets every constraint at once: the state ahead in every switching case, a grocery price within{" "}
+          alternatives to today (DABS wholesale, private wholesale, direct supply from producers, and a mix) meets every constraint at once: the state ahead in every switching case, a grocery price within{" "}
           {pct(rep.constraints.maxPremium, 0)} of a state store, and a grocer margin of {pct(rep.constraints.minGrocerMargin, 0)}. DABS wholesale (B)
           is the best-supported.
         </p>

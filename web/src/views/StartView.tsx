@@ -59,8 +59,8 @@ export function StartView({ action }: { action?: ReactNode }) {
         <p className="kicker">Independent public-policy research</p>
         <h2 id="st-h">Why can't Utahns buy wine with their groceries?</h2>
         <p className="hero-sub">
-          Utah already permits grocery stores to sell beer. Explore whether licensed grocery wine sales can expand convenience while protecting
-          state revenue and maintaining responsible oversight.
+          Utah already permits grocery stores to sell beer. Explore what licensed grocery wine sales would mean for shoppers, what they would cost or
+          save the state, and how they would be overseen.
         </p>
         {/* The two ways in come before the longer lede, so on a phone they are on the first screen with the question. */}
         <div className="row-actions hero-actions">
@@ -73,7 +73,8 @@ export function StartView({ action }: { action?: ReactNode }) {
         </div>
         <p className="lede">
           This research sets out a design that keeps every bottle at today's state-store price, compares it with other ways of doing it,
-          checks each against Utah law and other states, and says what every figure rests on. It examines a proposal; it does not campaign for one.
+          checks each against Utah law and other states, and says what every figure rests on. Its maintainer supports the change, and it reports the results that hurt the case along with the ones
+          that help.
         </p>
       </section>
 
@@ -95,8 +96,7 @@ export function StartView({ action }: { action?: ReactNode }) {
           <li>
             <h3>Utah grocery wine and state revenue</h3>
             <p className="small">
-              How grocery-store wine could be designed to keep Utah's revenue whole, what each design means for prices, and which designs would
-              cost the state.
+              How grocery-store wine could be designed, what each design would cost or save the state, and what it means for prices.
             </p>
             <div className="row-actions">
               <Go to={{ v: "briefing" }} reset className="button primary-link">

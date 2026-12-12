@@ -91,9 +91,9 @@ CELL_STATES = {
     "D": ("Derived", "Computed by the project from sourced inputs; inputs and method are listed."),
     "U": (
         "Extracted, unreviewed",
-        "Transcribed by hand from an official document; no person has checked it yet.",
+        "Entered manually by the AI assistant from an official document; no person has checked it yet.",
     ),
-    "R": ("Reviewed", "Transcribed by hand and checked by a named person."),
+    "R": ("Reviewed", "Entered manually and checked by a named person."),
     "0": ("Observed zero", "The source reports zero. A real value, not a missing one."),
     "C": ("Conflict", "Sources (or tables of one source) disagree and no documented rule picks one."),
     "M": (

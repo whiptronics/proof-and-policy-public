@@ -2,24 +2,53 @@ source_id: utah_dabs_annual_reports
 publisher: Utah Department of Alcoholic Beverage Services (DABS)
 title: DABS Annual Reports (financial statements and five-year financial summary)
 landing_url: https://abs.utah.gov/about-dabs/news/annual-reports/
-citation: "Utah Department of Alcoholic Beverage Services. Annual Report (90th, fiscal year 2025; 89th, fiscal year 2024). https://abs.utah.gov/about-dabs/news/annual-reports/"
+citation: "Utah Department of Alcoholic Beverage Services. Annual Report (2026 Annual Report, fiscal year 2026; 90th, fiscal year 2025; 89th, fiscal year 2024). https://abs.utah.gov/about-dabs/news/annual-reports/"
 update_frequency: Annual report (fiscal year ending June 30)
 source_family: finance
 rights_status: facts_with_citation
 notes: >-
-  Financial statements are labeled unaudited in the report. Values are transcribed by hand from rendered
+  Financial statements are labeled unaudited in the report. Values are entered manually by the AI assistant from rendered
   pages (data/curated/manual_observations.csv) because text extraction scrambles the tables. The PDFs are
   not redistributed; only the extracted figures and page citations are. abs.utah.gov robots.txt asks for
   a 10-second crawl delay, which the fetcher honors.
 host_min_interval_seconds: 10
 assets:
+  - asset_id: utah_dabs_annual_report_fy2026
+    url: https://abs.utah.gov/wp-content/uploads/DABS-2026-Annual-Report.pdf
+    method: manual_import
+    filename: DABS-2026-Annual-Report.pdf
+    edition: "2026 Annual Report (91st), fiscal year 2026 (July 1, 2025 - June 30, 2026)"
+    source_series: utah_dabs_annual_report
+    source_vintage: fy2026_report
+    format: pdf
+    priority: 21
+    redistribute_raw: false
+    expected_status: blocked_access
+    notes: >-
+      Found on DABS's annual-reports page on 2026-12-11 (the server's Last-Modified is 2026-12-07). Saved by Claude
+      (AI assistant) and checked in the browser pane of the Claude desktop app to be the same bytes the site
+      served (SHA-256 computed in the page and again on disk), then imported with 'alcohol-data import-asset'; the
+      SHA-256 is pinned in config/builds/preview.pins.json. Pages 19 and 31-33 are images with no text layer; values
+      read from the pages rendered at 144 dpi and transcribed by Claude (AI assistant) into
+      data/curated/manual_observations.csv: the FY2026 columns only (pp. 31 and 33) and page 19. The earlier years'
+      columns were read and not transcribed, so they cannot displace the earlier reports under the newest-edition rule
+      (it would, for one, settle FY2025's two printed other-income figures without a reason). They match the
+      FY2025 report except FY2023 school lunch ($54,498 thousand, FY2022's figure repeated; the FY2025 report prints
+      $57,914 thousand), FY2024 total revenue ($264,279 against $264,278 thousand) and cases sold for FY2024 (3,672
+      against 3,571 thousand) and FY2025 (3,540 against 3,497 thousand). The income statement's FY2025 column matches
+      the FY2025 report in all 13 rows read.
+    blockers: >-
+      abs.utah.gov answers scripted requests with HTTP 403. Statements are unaudited. The five-year summary (p. 33)
+      does not reproduce its own net profit, as in earlier reports. Page 19's labels print off-premise sales as 22%
+      ($122,384,569) and on-premise as 78% ($421,620,200), the reverse of every earlier report's split.
+    next_action: Maintainer reviews the transcribed values against pages 19, 31 and 33.
   - asset_id: utah_dabs_annual_report_fy2025
     url: https://abs.utah.gov/wp-content/uploads/90th_Annual_Report_2025.pdf
     edition: "90th Annual Report, fiscal year 2025 (July 1, 2024 - June 30, 2025)"
     source_series: utah_dabs_annual_report
     source_vintage: fy2025_report
     format: pdf
-    blockers: Text extraction scrambles the tables; values transcribed by hand. Statements are unaudited and not internally consistent for FY2022, FY2024 and FY2025.
+    blockers: Text extraction scrambles the tables; values entered manually by the AI assistant. Statements are unaudited and not internally consistent for FY2022, FY2024 and FY2025.
     next_action: Maintainer reviews the transcribed values against pages 30 and 32; obtain audited Liquor Control Fund statements (State Auditor / ACFR) to resolve the inconsistencies.
     priority: 20
     redistribute_raw: false
@@ -44,7 +73,7 @@ assets:
     redistribute_raw: false
     expected_status: blocked_access
     notes: >-
-      Saved on 2026-10-14 through the browser pane of the Claude desktop app on the maintainer's computer (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served, and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in config/builds/preview.pins.json. Read for its five-year financial summary and statement of operation (unaudited); values transcribed by hand into data/curated/manual_observations.csv.
+      Saved on 2026-10-14 through the browser pane of the Claude desktop app on the maintainer's computer (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served, and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in config/builds/preview.pins.json. Read for its five-year financial summary and statement of operation (unaudited); values entered manually by the AI assistant into data/curated/manual_observations.csv.
     blockers: abs.utah.gov answers scripted requests with HTTP 403; the file must be saved from a browser and imported.
     next_action: Maintainer reviews the transcribed values against the cited pages.
   - asset_id: utah_dabs_annual_report_fy2019
@@ -59,7 +88,7 @@ assets:
     redistribute_raw: false
     expected_status: blocked_access
     notes: >-
-      Saved on 2026-10-14 through the browser pane of the Claude desktop app on the maintainer's computer (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served, and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in config/builds/preview.pins.json. Read for its five-year financial summary (unaudited); values transcribed by hand into data/curated/manual_observations.csv.
+      Saved on 2026-10-14 through the browser pane of the Claude desktop app on the maintainer's computer (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served, and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in config/builds/preview.pins.json. Read for its five-year financial summary (unaudited); values entered manually by the AI assistant into data/curated/manual_observations.csv.
     blockers: abs.utah.gov answers scripted requests with HTTP 403; the file must be saved from a browser and imported.
     next_action: Maintainer reviews the transcribed values against the cited pages.
   - asset_id: utah_dabs_annual_report_fy2021
@@ -74,7 +103,7 @@ assets:
     redistribute_raw: false
     expected_status: blocked_access
     notes: >-
-      Saved on 2026-10-14 through the browser pane of the Claude desktop app on the maintainer's computer (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served, and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in config/builds/preview.pins.json. Read for its five-year financial summary (unaudited); values transcribed by hand into data/curated/manual_observations.csv.
+      Saved on 2026-10-14 through the browser pane of the Claude desktop app on the maintainer's computer (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served, and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in config/builds/preview.pins.json. Read for its five-year financial summary (unaudited); values entered manually by the AI assistant into data/curated/manual_observations.csv.
     blockers: abs.utah.gov answers scripted requests with HTTP 403; the file must be saved from a browser and imported.
     next_action: Maintainer reviews the transcribed values against the cited pages.
   - asset_id: utah_dabs_annual_report_fy2022
@@ -93,7 +122,7 @@ assets:
       (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served (SHA-256 computed in the
       page and again on disk), and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in
       config/builds/preview.pins.json. The first printing of DABS's figures for FY2022; read for its income statement
-      and five-year summary (unaudited); values transcribed by hand into data/curated/manual_observations.csv.
+      and five-year summary (unaudited); values entered manually by the AI assistant into data/curated/manual_observations.csv.
     blockers: abs.utah.gov answers scripted requests with HTTP 403; the file must be saved from a browser and imported.
     next_action: Maintainer reviews the transcribed values against the cited pages.
   - asset_id: utah_dabs_annual_report_fy2023
@@ -112,6 +141,6 @@ assets:
       (abs.utah.gov refuses scripted downloads), checked to be the same bytes the site served (SHA-256 computed in the
       page and again on disk), and imported with 'alcohol-data import-asset'; the SHA-256 is pinned in
       config/builds/preview.pins.json. The first printing of DABS's figures for FY2023; read for its income statement
-      and five-year summary (unaudited); values transcribed by hand into data/curated/manual_observations.csv.
+      and five-year summary (unaudited); values entered manually by the AI assistant into data/curated/manual_observations.csv.
     blockers: abs.utah.gov answers scripted requests with HTTP 403; the file must be saved from a browser and imported.
     next_action: Maintainer reviews the transcribed values against the cited pages.

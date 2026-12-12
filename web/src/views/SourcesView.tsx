@@ -10,7 +10,7 @@ import { navigate, pickInt, pickOne, useParams } from "../lib/url";
 type Use = "parsed" | "transcribed" | "legal" | "held";
 const USE_LABELS: Record<Use, string> = {
   parsed: "Values parsed by code",
-  transcribed: "Values transcribed by hand (unreviewed)",
+  transcribed: "Values entered manually by the AI assistant (unreviewed)",
   legal: "Legal text (machine-assisted review)",
   held: "Held, not cited by any record",
 };
